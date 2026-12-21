@@ -1,0 +1,15 @@
+_metadata/
+*.exe
+*.bak
+*.log
+*.pdb
+.env*
+*.pem
+*.pfx
+*.key
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

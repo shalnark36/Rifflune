@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rifflune · Обложка Discord</title>
+<link rel="stylesheet" href="artwork.css">
+</head><body>
+<main>
+<header><img src="../icons/icon48.png" width="32" height="32" alt=""> Rifflune <span>Discord</span></header>
+<h1>Обложка активности</h1>
+<input id="file" type="file" accept=".jpg,.jpeg,.png,.gif,.webp" hidden>
+<button id="choose"><img id="preview" alt="" hidden><span id="label">Выбрать фото или GIF</span></button>
+<p id="info">PNG, JPEG, GIF или WebP до 10 МБ</p>
+<p id="privacy">Оригинал с метаданными будет доступен всем по ссылке Catbox. Удаление обложки из Rifflune не удалит файл с хостинга.</p>
+<button id="publish" disabled>Опубликовать на Catbox и применить</button>
+<p id="status" role="status"></p>
+<input id="link" aria-label="Ссылка на изображение" readonly hidden>
+<button id="undo" hidden>Вернуть прежнюю обложку</button>
+<button id="done">Закрыть</button>
+</main><script src="context.js"></script><script src="lang.js"></script><script src="artwork.js"></script></body></html>

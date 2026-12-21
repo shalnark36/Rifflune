@@ -1,0 +1,65 @@
+@property --a{syntax:"<color>";inherits:true;initial-value:#45e5c4}
+@property --b{syntax:"<color>";inherits:true;initial-value:#104a54}
+@property --c{syntax:"<color>";inherits:true;initial-value:#275094}
+#glass.ui-motion{transition:--a var(--fade),--b var(--fade),--c var(--fade)}
+.previous-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scene{opacity:var(--opacity,1)}
+#glass:not(.no-blur) :is(.pane,nav){backdrop-filter:blur(var(--blur,8px)) saturate(135%)!important}
+#glass .pane,#glass section,#commands{border-radius:calc(var(--radius,30px)*.7)}
+nav button{font-size:12px;letter-spacing:-.25px}
+nav[data-page=stats]::before{transform:translateX(calc(300% + 9px))}
+#discord section+section{max-height:305px;overflow-y:auto}
+#glass section,#themes,#rankings,#attempts{scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}
+#themes{max-height:152px;overflow:auto;gap:6px;padding-right:2px}
+#themes button{height:39px;font-size:12px}
+#glass h3{margin:0 0 10px}
+#now{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid var(--edge)}
+#now>div:last-child{min-width:0}
+#now strong,#trackArtist{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now strong{font-size:17px;margin:3px 0}
+#playingState{font-size:11px;font-weight:650;color:var(--ink);letter-spacing:.8px;text-transform:uppercase}
+#trackArtist{font-size:13px;color:#e3edf8}
+#art{width:72px;height:72px;flex:none;perspective:340px}
+#cover{display:block;width:100%;height:100%;border-radius:16px;object-fit:cover;box-shadow:0 6px 18px #0005}
+.ui-motion.tilt :is(#cover,.emptyArt){transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg)) scale(var(--zoom,1));transition:transform .26s ease-out}
+#rpcTitle,#rpcImage,#rpcText{display:block;width:100%;background:#03091850;border:1px solid var(--edge);border-radius:12px;margin:8px 0;padding:10px 12px;color:#fff;font:inherit;user-select:text;cursor:text}
+summary,#clearStats{cursor:pointer;color:var(--ink);font-weight:600;font-size:13px}
+#attempts{font:12px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:125px;overflow:auto}
+#rpcProbe,#retry{width:100%;font-size:13px;margin-top:8px}
+#clearStats{display:block;margin:12px auto 0;color:#ffcbcb}
+#styles{display:flex;gap:4px;padding:3px;border-radius:16px;background:#04101d4a;margin-bottom:12px}
+#styles button{flex:1;justify-content:center;height:29px;font-size:13px;font-weight:600;border-radius:13px}
+#styles button[aria-pressed=true]{background:#ffffff20;color:var(--ink)}
+#glass #themes{max-height:219px;scroll-snap-type:y proximity}
+#themes button{scroll-snap-align:start}
+#islandError{color:#ffd7ce;font-size:12px}
+@media(max-width:365px){nav button{font-size:11px}#themes button{font-size:11px}}
+
+#rpcFields{padding-top:10px}
+#rpcFields .actions button{padding:9px 5px}
+#rpcFields .actions button:first-child{flex:1.55}
+#rpcFields input:focus{outline:2px solid var(--a)}
+#rpcHint:empty{display:none}
+
+#rpcApply{display:block;width:100%;clear:both;margin-top:8px}
+#rpcFields [hidden]{display:none!important}
+#rpcFields button:disabled{opacity:.55}
+#rpcFields #rpcPick{flex:2.4}
+
+#rpcFormat{appearance:auto;color:var(--ink);border:1px solid var(--edge);background:#10101059;font:inherit;padding:5px 9px;border-radius:10px;cursor:pointer}
+#rpcFormat option{background:#1b1c21;color:white}
+#discord #attempts{overflow-wrap:anywhere;white-space:pre-wrap}
+
+#logoOptions select{font-size:12px;font-family:inherit;font-weight:600;color:var(--ink);border:1px solid #fff2;background:#ffffff0e;border-radius:11px;padding:6px 9px;cursor:pointer}
+#logoOptions option{background:#1b1b20;color:white}
+#logoOptions input[type=color]{width:46px;height:28px;cursor:pointer;border:none;padding:0;background:transparent}
+#artOptions .hint{padding:4px 0 10px}
+
+html.popup{--panel-limit:600px}
+html.standalone:not(.popup){--panel-limit:100dvh}
+#tuning{max-height:max(120px,calc(var(--panel-limit,760px) - 230px));overflow:auto;overflow-anchor:none;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+#tuning .group{scroll-margin:4px}
+#tuning #artOptions summary span,#tuning #logoOptions summary span{font-size:11px}
+
+#barColor::-webkit-color-swatch{border:1px solid #fff4;border-radius:10px}
+#barColor::-webkit-color-swatch-wrapper{padding:0}

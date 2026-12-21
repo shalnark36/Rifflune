@@ -1,0 +1,139 @@
+{
+  "manifest_version": 3,
+  "name": "Rifflune",
+  "version": "4.5.3",
+  "minimum_chrome_version": "116",
+  "description": "Управление музыкой ВКонтакте с клавиатуры.",
+  "permissions": [
+    "scripting",
+    "storage",
+    "declarativeNetRequest",
+    "activeTab",
+    "nativeMessaging",
+    "offscreen",
+    "tabCapture"
+  ],
+  "host_permissions": [
+    "https://*.vk.ru/*",
+    "https://*.vk.com/*",
+    "https://*.userapi.com/*",
+    "https://*.vkuserphoto.ru/*",
+    "https://*.vk-cdn.net/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Rifflune"
+  },
+  "background": {
+    "service_worker": "core/background.js"
+  },
+  "commands": {
+    "1_prev_track": {
+      "description": "Предыдущий трек",
+      "global": true,
+      "suggested_key": {
+        "default": "Ctrl+Shift+1"
+      }
+    },
+    "2_play_pause": {
+      "description": "Пауза / воспроизведение",
+      "global": true,
+      "suggested_key": {
+        "default": "Ctrl+Shift+2"
+      }
+    },
+    "3_next_track": {
+      "description": "Следующий трек",
+      "global": true,
+      "suggested_key": {
+        "default": "Ctrl+Shift+3"
+      }
+    },
+    "4_vol_down": {
+      "description": "Тише",
+      "global": true
+    },
+    "5_vol_up": {
+      "description": "Громче",
+      "global": true
+    },
+    "6_add_track": {
+      "description": "Добавить / убрать трек",
+      "global": true,
+      "suggested_key": {
+        "default": "Ctrl+Shift+6"
+      }
+    },
+    "7_toggle_focus": {
+      "description": "Мягкий звук",
+      "global": true
+    },
+    "8_toggle_player": {
+      "description": "Мини-плеер",
+      "global": true
+    },
+    "9_seek_backward": {
+      "description": "Перемотать назад",
+      "global": true
+    },
+    "10_seek_forward": {
+      "description": "Перемотать вперёд",
+      "global": true
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": true,
+        "path": "vk/rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.vk.ru/*",
+        "https://*.vk.com/*"
+      ],
+      "js": [
+        "vk/ads.js",
+        "vk/playback.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.vk.ru/*",
+        "https://*.vk.com/*"
+      ],
+      "js": [
+        "vk/library.js",
+        "vk/player.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/popup.html"
+      ],
+      "matches": [
+        "https://*.vk.ru/*",
+        "https://*.vk.com/*"
+      ]
+    }
+  ],
+  "optional_host_permissions": [
+    "https://catbox.moe/*",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*"
+  ]
+}

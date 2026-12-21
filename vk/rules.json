@@ -1,0 +1,370 @@
+[
+  {
+    "id": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "requestDomains": [
+        "ad.mail.ru",
+        "adman.mail.ru",
+        "ads.mail.ru",
+        "ad.vk.com",
+        "ad.vk.ru",
+        "ads.adfox.ru",
+        "ads.vkcdn.ru",
+        "adman.vk.com",
+        "adman.vk.ru",
+        "an.yandex.ru"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/al_audio.php?act=need_show_promo^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/method/ads.getAds^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/method/audio.getAds^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/method/audio.getAudioAds^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/audio_ads.xml^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/ads_audio.php^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/audio_ads.php^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/adman/",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/audioads/",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/audio_ads/",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/ads.getAds^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": [
+        "vk.ru",
+        "vk.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media",
+        "sub_frame",
+        "image",
+        "script",
+        "other"
+      ],
+      "urlFilter": "/ads.getAudioAds^",
+      "requestDomains": [
+        "vk.com",
+        "vk.ru",
+        "vk-cdn.net",
+        "vkuseraudio.net",
+        "vkuseraudio.com"
+      ]
+    }
+  }
+]

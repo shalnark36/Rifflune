@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Rifflune · YouTube",
+  "version": "1.0.1",
+  "description": "Передаёт локальному модулю Rifflune только сигнал воспроизведения видео YouTube.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwrhvvW2Ov5l90GDIMR34HJ2zzzpH99WikKdVfEmKzATvMV2bqOR2u+CHYXYHe8sfbexCcxohH+iK+9dCfa+OM5iovYncjnvtFfM/OH4xQ+dKh/9JSac2sU4Uf1yd6bFYgniIGV1JJawNv8bfKlFYTqzl0RIkFRsh+2WLwGy/LfSvV+hQh94cJkN5snxHvt5InzpjkOXLegBVfh8gzkBynejoRJh1y7T2SVOs6S3/u1K+WjO5Pb1/wFZN4sYBcJf9ouNNNZ4NwmkKnOKBpGcpmyQwzKVJqowYK5qg8SaVQjBJFwgceXzcHC4EYjIrdLuXBQiJ+R5RASwTA03ku3xm3QIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "relay.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "watch.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

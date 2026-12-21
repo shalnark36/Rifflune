@@ -1,0 +1,127 @@
+html,body{background:transparent!important;overflow:hidden;height:100%;user-select:none;color-scheme:normal}
+html.standalone body{margin:0;display:block;min-height:0;place-items:start}
+html.standalone #glass{position:absolute;top:0;left:0;box-shadow:none;border-radius:0}
+html.standalone body{mask-size:100% 100%;mask-repeat:no-repeat}
+html.standalone:not(.capsule) #glass :is(.pane,section){
+  border-radius:max(6px,calc(var(--radius) - 17px))
+}
+
+#glass{width:394px;height:188px;padding:17px;transform-origin:top left}
+#glass #controls{position:relative}
+/* The desktop player scales as one unit, even below the popup breakpoint. */
+#glass .pane{inset:17px}
+#glass #scene,#glass #flakes{width:394px;height:760px;top:-128px}
+#glass #now{cursor:grab}
+#glass #now:active{cursor:grabbing}
+#cover{pointer-events:none}
+#meter{display:none}
+html.capsule #glass{padding:0;width:344px;height:72px;border-radius:0}
+html.capsule #glass .pane{inset:0;border-radius:0;box-shadow:none}
+html.capsule #controls section{height:72px;display:flex;align-items:center;padding:0 23px 0 15px;gap:12px;border-radius:var(--radius)}
+html.capsule #now{margin:0;gap:12px;min-width:0;flex:1}
+html.capsule #glass #now #art{width:44px;height:44px;flex:0 0 44px}
+html.capsule #glass #cover{border-radius:clamp(7px,calc(var(--radius) - 14px),22px)}
+html.capsule #now #trackTitle{font-size:15px;margin:0 0 3px}
+html.capsule #seek,html.capsule #transport,html.capsule .statusline{display:none}
+html.capsule #glass #controls section{background:transparent;box-shadow:none;border:0}
+
+
+
+html.capsule #glass #controls .drawer{display:none}
+html.standalone:not(.capsule) #glass #now{height:76px;margin-bottom:10px}
+
+html.capsule #now #seek{display:none}
+html.capsule #glass .pane{background-color:var(--surface,#07132388)}
+html.capsule #glass #now #trackTitle{margin:0 0 3px}
+
+/* One outer mask and one optical edge. Never draw the tint pane's own border. */
+html.capsule #glass[data-fx] .pane{
+  border-radius:0;box-shadow:none;
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+}
+html.capsule #glass[data-fx]:not(.no-blur) .pane{backdrop-filter:blur(min(var(--blur),2px)) saturate(115%)!important}
+
+html.capsule #glass.volume-notice #now :is(#art,#trackArtist,#trackTitle),html.capsule #glass.volume-notice #meter{display:none}
+html.capsule #glass.volume-notice .levelHud{position:static;transform:none;opacity:1;background:none;box-shadow:none;padding:0 0 0 8px;gap:14px;font-size:17px}
+html.capsule #glass.volume-notice .levelHud svg{width:24px;height:24px}
+html.capsule #glass.volume-notice .levelHud>i{height:8px}
+
+html.desktop.without-buttons #glass :is(#transport,#soundSlot){display:none}
+html.desktop.without-buttons #glass #now{margin:0}
+html.desktop.without-buttons #glass #controls section{padding-block:15px}
+
+html.desktop:not(.capsule) #glass #now .statusline{position:relative;padding-right:27px}
+#glass #foldPlayer{
+  position:absolute;right:-3px;top:50%;margin-top:-12px;width:24px;height:24px;
+  padding:0;border:0;border-radius:50%;display:grid;place-items:center;
+  color:#f7fbff;background:#ffffff16;box-shadow:inset 0 1px 1px #ffffff28;cursor:pointer
+}
+#glass #foldPlayer svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#glass.ui-motion #foldPlayer{background:transparent;box-shadow:none;transform:none;filter:none}
+#glass:not(.ui-motion) #foldPlayer:hover{background:#ffffff31;color:white}
+#glass #foldPlayer path{transform-origin:10px 10px}
+#glass #foldPlayer[aria-expanded=false] path{transform:rotate(180deg)}
+#glass.ui-motion #foldPlayer path{transition:transform calc(var(--fade,.55s)*.52) cubic-bezier(.19,.83,.3,1.14)}
+#glass.ui-motion.fixed-icons #foldPlayer svg{position:relative;transform:none;transition:none}
+#glass[data-folding] :is(#transport,#soundSlot){pointer-events:none;transform-origin:center top;will-change:opacity,transform}
+html.capsule #glass #foldPlayer{display:none}
+html.desktop.without-buttons #glass #controls #now{margin:0}
+
+html.capsule #glass.has-feedback #controls section{gap:9px}
+html.capsule #glass.has-feedback :is(#now,.levelHud){display:none}
+#feedbackHud{display:flex;align-items:center;width:100%;min-width:0;gap:13px;color:white}
+#feedbackHud>i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--b);box-shadow:0 3px 20px color-mix(in srgb,var(--a) 25%,transparent)}
+#feedbackHud[data-kind=removed]>i{background:color-mix(in srgb,#ff917f 75%,var(--ink));color:#31171a}
+#feedbackHud svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#feedbackHud>div{min-width:0;flex:1}
+#feedbackHud :is(strong,span){display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
+#feedbackHud:is([data-kind=added],[data-kind=removed]){gap:10px}
+#feedbackHud:is([data-kind=added],[data-kind=removed]) strong{font-size:14px;letter-spacing:-.15px}
+#feedbackHud span{font-size:13px;color:var(--ink);margin-top:2px}
+html.capsule #meter{display:flex;flex:none;justify-content:space-between;align-items:center;height:22px}
+.frequency i{width:var(--bar-width,3px);border-radius:4px;background:var(--ink);transform:scaleY(1)}
+.ui-motion #feedbackHud>i{animation:markIn var(--fade) cubic-bezier(.15,.83,.3,1.4) both}
+.ui-motion #feedbackHud path{stroke-dasharray:1;animation:drawMark calc(var(--fade)*.65) calc(var(--fade)*.3) ease-out both}
+.ui-motion #feedbackHud[data-kind=removed]>i{animation-name:minusIn}
+.ui-motion #feedbackHud>div{animation:labelIn calc(var(--fade)*.7) ease-out both}
+#feedbackHud[data-kind^=focus] svg{width:22px;height:22px;stroke-width:2.25}
+#feedbackHud[data-kind=focus-off]>i{
+ --face:color-mix(in srgb,var(--ink) 62%,#eef1fa);background:var(--face);color:#24232e;
+ box-shadow:inset 0 1px 1px #fff9,0 3px 16px color-mix(in srgb,var(--a) 18%,transparent)}
+#feedbackHud[data-kind=focus-off] svg{width:24px;height:24px;stroke-width:2.1}
+#feedbackHud .cut line:first-child{stroke:var(--face);stroke-width:4.7}
+.ui-motion #feedbackHud[data-kind=focus-off] path{animation:none;stroke-dasharray:none}
+.ui-motion #feedbackHud .cut line{
+ stroke-dasharray:1;animation:drawMark calc(var(--fade)*.62) calc(var(--fade)*.32) cubic-bezier(.3,.1,.2,1) both}
+#meter[data-paused=true] i{transform:scaleY(var(--quiet));opacity:.58}
+.ui-motion #meter i{
+ animation:filterIn calc(var(--fade)*.76) ease-in-out calc(var(--fade)*.04*var(--order)) both,
+ filterBreathe calc(var(--fade)*.79) ease-in-out calc(var(--fade)*(.78 + var(--order)*.045 + var(--phase))) infinite alternate}
+.ui-motion #meter[data-paused=true] i{
+ animation:filterIn calc(var(--fade)*.76) ease-in-out calc(var(--fade)*.04*var(--order)) reverse both}
+@keyframes filterBreathe{from{transform:scaleY(1)}to{transform:scaleY(.38)}}
+@keyframes markIn{from{transform:scale(.38);opacity:0}to{transform:none;opacity:1}}
+@keyframes minusIn{from{transform:rotate(90deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes drawMark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes labelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes filterIn{from{opacity:.58;transform:scaleY(var(--quiet))}to{opacity:1;transform:scaleY(1)}}
+
+#feedbackHud[data-kind=seek] svg{width:23px;height:23px;stroke-width:2.9}
+#feedbackHud[data-direction=back][data-kind=seek] svg{transform:scaleX(-1)}
+#feedbackHud[data-kind=seek] span{font-variant-numeric:tabular-nums;font-size:12px;line-height:1.15;margin:1px 0 5px}
+.seekRail{background:#ffffff30;height:3px;border-radius:4px;overflow:hidden}
+.seekRail b{display:block;width:100%;height:100%;background:var(--ink);transform-origin:left;border-radius:4px}
+.ui-motion .seekRail b{transition:transform calc(var(--fade)*.4) cubic-bezier(.2,.8,.24,1)}
+.ui-motion #feedbackHud[data-kind=seek] polyline{animation:seekArrow calc(var(--fade)*.62) ease-out both}
+.ui-motion #feedbackHud[data-kind=seek] polyline+polyline{animation-delay:calc(var(--fade)*.12)}
+@keyframes seekArrow{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+
+/* Only the artwork changes during a play/pause notification. */
+#playbackMark{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit}
+#playbackMark i{display:grid;place-items:center;height:100%;border-radius:inherit;color:var(--b);background:linear-gradient(145deg,var(--ink),var(--a));box-shadow:inset 0 1px 1px #fff4}
+#playbackMark svg{fill:currentColor;stroke:none;width:24px;height:24px}
+#playbackMark[data-kind=play] polygon{stroke:currentColor;stroke-width:2.5}
+.ui-motion #playbackMark i.visible{animation:returnArt var(--mark-duration) ease-in-out both}
+.ui-motion #playbackMark i.visible svg{animation:markPop calc(var(--mark-duration)*.42) cubic-bezier(.15,.83,.3,1.32) both}
+@keyframes markPop{from{transform:scale(.58);opacity:.2}to{transform:none;opacity:1}}
+@keyframes returnArt{0%,62%{opacity:1;transform:none}100%{opacity:0;transform:scale(.82)}}

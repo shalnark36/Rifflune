@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru" hidden>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifflune</title>
+<link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="player.css"></head>
+<body>
+<div id="glass">
+<div id="scene" aria-hidden="true"><canvas id="light" hidden></canvas></div>
+
+<div class="pane" aria-hidden="true"></div>
+<div class="pane" aria-hidden="true"></div>
+<canvas id="flakes" hidden aria-hidden="true"></canvas>
+<header><button id="home" aria-label="Плеер" title="Плеер"><svg id="logo" viewBox="0 0 64 64" aria-hidden="true">
+<defs><linearGradient id="logoTone" x1="0" x2=".7" y1="0" y2="1"><stop stop-color="var(--a)"/><stop offset="1" stop-color="var(--logoShade)"/></linearGradient></defs>
+<rect width="64" height="64" rx="18" stroke="none" fill="url(#logoTone)"/>
+<path id="logoCascade" transform="skewX(-11) translate(6 0)" fill="currentColor" fill-rule="evenodd" stroke="none"/></svg><svg class="brand" viewBox="0 0 157 30" aria-hidden="true">
+<defs>
+  <linearGradient id="brandTone" x1="0" x2="0.9" y1="0" y2="0.7">
+    <stop stop-color="#fff"/><stop offset=".55" stop-color="var(--ink)"/><stop offset="1" stop-color="color-mix(in srgb,var(--a) 69%,white)"/>
+  </linearGradient>
+  <linearGradient id="brandGlint"><stop stop-color="white" stop-opacity="0"/><stop offset=".52" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <clipPath id="brandCut"><use href="#riff"/><use href="#lune"/></clipPath>
+</defs>
+<g stroke="none">
+  <path id="riff" fill="white" fill-rule="evenodd" d="M2 26V4H14Q24 4 24 11.6Q24 17 18.5 18.7L25 26H17.6L11.8 19.2H8V26ZM8 9V14.6H14Q18 14.6 18 11.8T14 9ZM28 4H34V26H28ZM39 26V4H57V9H45V13H55V18H45V26ZM60 26V4H78V9H66V13H76V18H66V26Z"/>
+  <path id="lune" fill="url(#brandTone)" d="M81 4H85V22.3H96V26H81ZM98 4H102V16.6Q102 22.8 107.6 22.8T113.2 16.6V4H117.2V16.8Q117.2 26.4 107.6 26.4T98 16.8ZM121 26V4H125L136 19V4H140V26H136L125 11V26ZM144 4H157V7.6H148V13H156V16.6H148V22.4H157V26H144Z"/>
+  <g clip-path="url(#brandCut)"><path class="glint" fill="url(#brandGlint)" d="M0 0h46L34 30h-46z"/></g>
+</g>
+</svg></button>
+<button id="languageButton" title="Переключить на английский" aria-label="Переключить на английский"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3M12 5c-1 5-4 9-9 12M5 8c1.4 3.2 3.6 5.7 6.5 7.4M12 22l5-12 5 12M14 18h6"/></svg></button>
+<button id="settingsButton" title="Настройки звука и рекламы" aria-label="Настройки звука и рекламы" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 3l.4-1h3.2l.7 2.4 2 .9 2.3-1.1 2.1 2.4-1.2 2.2.7 2 2 .7v3l-2.3.6-1 1.8.8 2.2-2.3 2-2.1-1.2-2 .6-.7 1.8H10l-.6-2.1-2-.9-2.1.9L3 18l1.2-2.2-.8-2-2-.7v-2.9l2.4-.7.8-1.9-.9-2 2.2-2.1 2.1 1 1.7-.6Z"/><circle cx="12" cy="12" r="3.6"/></svg></button>
+<button id="devButton"  title="Диагностика" aria-label="Диагностика" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></button>
+<button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+<nav><button data-tab="controls" aria-selected="true">Плеер</button><button data-tab="design">Оформление</button><button data-tab="discord" aria-selected="false">Discord</button><button data-tab="stats" aria-selected="false">Статистика</button></nav>
+<main id="settings" hidden><section><h3>Звук и реклама</h3>
+<label class="line" for="step">Шаг громкости <output for="step" id="value">5%</output></label>
+<div class="step-control" style="--fill:21.05263%">
+<input id="step" type="range" min="1" max="20" value="5" disabled>
+<span class="step-rail" aria-hidden="true"><span class="step-fill"></span></span>
+</div>
+<small><span>1%</span><span>20%</span></small>
+<label class="line" for="seekStep">Шаг перемотки <output for="seekStep" id="seekStepValue">5 с</output></label>
+<div class="step-control">
+<input id="seekStep" type="range" min="1" max="60" value="5" disabled>
+<span class="step-rail" aria-hidden="true"><span class="step-fill"></span></span>
+</div>
+<small><span>1 с</span><span>60 с</span></small>
+<label class="line">Умная пауза · YouTube<input type="checkbox" role="switch" id="smartPause"></label>
+<p id="smartStatus" role="status" class="hint" hidden></p>
+<details id="smartHelp"><summary>Подключить другой браузер</summary><p class="hint">В основном Chrome включи умную паузу. Если модуль Windows не подключён, запусти discord/Discord.cmd с ID основного расширения.</p><p class="hint">Edge, Brave, Vivaldi, Opera и другие браузеры Chromium — в режиме разработчика загрузи распакованную папку youtube внутри расширения. Обнови вкладки YouTube.</p><p class="hint">Firefox — в about:debugging#/runtime/this-firefox загрузи временное дополнение youtube-firefox/manifest.json. После перезапуска повтори.</p><p class="hint">Передаётся только сигнал воспроизведения. Название и адрес видео остаются в браузере.</p></details>
+<label class="line">Блокировать рекламу<input type="checkbox" role="switch" id="ads" checked disabled></label>
+</section></main>
+<main id="diagnostics" hidden>
+<section>
+<label>Режим разработчика<input type="checkbox" role="switch" id="devMode"></label>
+<div id="debugTools" hidden>
+<button class="secondary" id="probe">Проверить без добавления</button>
+<p>Нажмите горячую клавишу и проверьте, появилась ли запись «Получена команда».</p>
+<pre id="journal" tabindex="0"></pre>
+<div class="actions"><button class="secondary" id="copyLog">Скопировать</button><button class="secondary" id="clearLog">Очистить</button></div>
+<p>Последние 100 событий хранятся до закрытия браузера. Выключение режима очищает журнал.</p>
+</div>
+</section>
+</main>
+<main id="discord" hidden>
+<section>
+<label>Discord Rich Presence<input type="checkbox" role="switch" id="rpcEnabled"></label>
+<label class="line">Формат статуса<select id="rpcFormat"><option value="game">Играет</option><option value="music">Слушает</option></select></label>
+<label class="line">Показывать на паузе<input type="checkbox" role="switch" id="rpcPause"></label><p id="rpcStatus" role="status"></p>
+<label for="rpcId">Application ID</label>
+<input id="rpcId" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="ID приложения Discord">
+<div class="actions"><button class="secondary" id="rpcPortal">Создать приложение ↗</button><button class="secondary" id="rpcSave">Подключить</button></div>
+</section>
+<section>
+<label class="line">Своя активность<input type="checkbox" role="switch" id="rpcCustom"></label>
+<div id="rpcFields" hidden>
+<label for="rpcTitle">Название трека</label>
+<input id="rpcTitle" maxlength="96" placeholder="{title}">
+<label for="rpcText">Исполнитель</label>
+<input id="rpcText" maxlength="96" placeholder="{artist}">
+<div class="actions"><button id="rpcPick" class="secondary">Фото или GIF с компьютера</button><button id="rpcClear" class="secondary">Убрать</button></div>
+<details id="rpcAdvanced"><summary>Ссылка или ключ Discord</summary>
+<input id="rpcImage" aria-label="Обложка" maxlength="512" placeholder="Ключ Discord или https://…/cover.gif" autocomplete="off" spellcheck="false">
+<button id="rpcUpload" class="secondary">Открыть Art Assets ↗</button></details>
+<p id="rpcHint" role="status"></p>
+<button id="rpcApply" class="secondary">Применить</button>
+<p>Подстановки — {artist}, {album}, {title}</p></div><label class="line">Обложка в активности<input type="checkbox" role="switch" id="rpcCover"></label><label class="line">Таймер трека<input type="checkbox" role="switch" id="rpcTimer"></label>
+<details id="rpcDiagnostics"><summary>Диагностика подключения</summary><pre id="attempts"></pre><button id="rpcProbe" class="secondary" hidden>Только текст на 60 секунд</button><button id="retry" class="secondary">Переподключить</button></details>
+<details id="setup"><summary>Как подключить</summary>
+<ol id="rpcHelp">
+<li>Закрой Chrome после копирования ID. В папке расширения запусти discord/Discord.cmd от обычного пользователя и вставь ID расширения Chrome.</li>
+</ol>
+<code id="rpcChrome"></code>
+<button class="secondary" id="copyExtension">Скопировать ID расширения</button>
+<ol start="2">
+<li>Открой настольный Discord. Нажми «Создать приложение», задай имя Rifflune и скопируй Application ID из General Information.</li>
+<li>Вставь числовой Application ID в поле выше, включи Rich Presence и запусти музыку в VK.</li>
+</ol>
+<details id="powershellHelp"><summary>PowerShell запретил запуск?</summary>
+<p>Проверь источник и содержимое файлов. Если доверяешь архиву, открой его свойства, выбери «Разблокировать», если доступно, и распакуй заново. Запусти обновлённый Discord.cmd.</p>
+<p>Если ошибка осталась, открой PowerShell и выполни Get-ExecutionPolicy -List. Если сценарии запрещены политикой организации, обратись к администратору.</p>
+</details></details>
+</section>
+</main>
+<main id="controls">
+<section>
+<div id="now" hidden><div id="art"><img id="cover" hidden referrerpolicy="no-referrer" alt=""></div><div><div class="statusline"><small id="playingState"></small><span id="elapsed"></span></div><strong id="trackTitle"></strong><span id="trackArtist"></span><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Перемотка"></div></div>
+<div id="transport">
+<button id="floatPlayer" title="Плавающий плеер" aria-label="Плавающий плеер" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><rect x="11" y="11" width="8" height="6" rx="1.5" fill="currentColor"/></svg></button>
+<button id="eqButton" aria-controls="equalizer" aria-expanded="false" title="Эквалайзер" aria-label="Эквалайзер"><svg viewBox="0 0 24 24"><path d="M5 3v4m0 5v9M12 3v10m0 5v3M19 3v6m0 5v7"/><circle cx="5" cy="9.5" r="2.4"/><circle cx="12" cy="15.5" r="2.4"/><circle cx="19" cy="11.5" r="2.4"/></svg></button>
+<button data-cmd="prev_track" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5L8 12l11 7z"/></svg></button>
+<button data-cmd="play_pause" id="togglePlay" aria-label="Воспроизвести"><svg viewBox="0 0 24 24"><path id="playIcon" d="M6 4l13 8L6 20z"/></svg></button>
+<button data-cmd="next_track" aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
+<button id="volumeButton" aria-controls="volumeDrawer" aria-expanded="false" title="Громкость" aria-label="Громкость"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="volumeWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg></button>
+<button id="library" data-cmd="add_track" title="В мою музыку · добавить или убрать" aria-label="Добавить в мою музыку или убрать трек"><svg viewBox="0 0 24 24"><path id="libraryIcon" d="M5 12h14M12 5v14"/></svg></button>
+</div>
+<div id="soundSlot"><div id="volumeDrawer" class="drawer" hidden>
+<button id="mute" title="Выключить или вернуть звук" aria-label="Выключить или вернуть звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="muteWave" d="M16 9l6 6m-6 0 6-6"/></svg></button>
+<input type="range" min="0" max="100" step="1" value="0" id="volume" aria-label="Громкость"><output id="volumeValue" for="volume">0%</output></div>
+<div id="equalizer" class="drawer" hidden>
+<label>Эквалайзер<input type="checkbox" role="switch" id="eqActive"></label>
+<div id="presets"></div>
+<div id="bands"></div>
+<div id="activeFilter">
+<label for="cutoff" id="cutoffLabel">Частота среза</label>
+<input id="cutoff" type="range" min="200" max="6000" step="50" value="800">
+<output id="hzValue" for="cutoff">800 Гц</output>
+</div>
+<p id="focusNote" role="status" hidden></p>
+<div id="eqHint" role="status" hidden></div></div></div>
+</section>
+<h2>Горячие клавиши</h2><div id="commands"></div>
+</main>
+<main id="stats" hidden>
+<section>
+<div class="statsHead"><h3>Личная статистика</h3>
+<button id="share" class="statsSave" disabled title="Сохранить карточку PNG" aria-label="Сохранить карточку PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>PNG</button></div>
+<div id="periods" class="seg" role="group" aria-label="Период"><button>Сегодня</button><button>7 дней</button><button>30 дней</button><button>12 мес.</button></div>
+<div id="statsReadout"><div><small>Время прослушивания</small><strong id="total">—</strong></div><div class="streak"><svg viewBox="0 0 24 24"><path d="M13 2c1 6-7 6-4 12 1-3 5-3 6-6 7 6 4 14-3 14S1 15 7 8c0 3 1 3 1 3-1-5 4-6 5-9Z"/></svg><strong id="streak">0</strong><span>Дней подряд</span></div></div>
+<div class="chartHead"><span id="chartLabel"></span><b id="chartInfo"></b></div>
+<div id="hours"></div><div id="ticks"></div>
+<div class="metrics"><div><strong id="plays">—</strong>Запусков</div><div><strong id="unique">—</strong>Треков</div><div><strong id="artists">—</strong>Исполнителей</div></div>
+<p id="exportStatus" role="status" hidden></p><p id="statsError" role="alert" hidden></p>
+</section>
+<section>
+<div id="ranking" class="seg" role="group" aria-label="Списки"><button>Треки</button><button>Артисты</button><button>Пропуски</button><button>История</button></div>
+<div id="rankings"></div>
+<details id="statsOptions"><summary>Настройки статистики</summary>
+<label class="line">Локальная статистика<input type="checkbox" role="switch" id="statsEnabled"></label>
+<button id="clearStats">Очистить статистику</button></details>
+</section></main>
+<main id="design"  hidden>
+<section>
+<div id="styles"><button aria-controls="swatches" aria-pressed="true">Темы</button><button aria-controls="tuning" aria-pressed="false">Интерфейс</button></div>
+<div id="styleViews"><div id="swatches"><div id="themes"></div>
+<label class="line">Цвет по обложке<input type="checkbox" role="switch" id="autoColor"></label>
+<div class="line colorLine"><label for="color">Цвет темы</label><button id="resetColor" title="Вернуть исходный цвет">Сбросить</button><input type="color" id="color" value="#45e5c4"></div>
+<label class="line">Анимация фона<input type="checkbox" role="switch" id="motion"></label>
+<div id="themeSliders" class="sliders"></div>
+<div class="photoOptions"><h3>Фон окна</h3>
+<div class="actions"><label class="secondary" id="imageLabel">Изображение или GIF<input type="file" id="picture" accept="image/gif,image/png,image/jpeg,image/webp" hidden></label>
+<button id="reset" hidden>Убрать</button></div>
+<label id="photoControl" hidden>Тонировка<input id="photoTint" type="range" min="0" max="100" step="1" value="35"><output id="photoValue" for="photoTint">35%</output></label>
+<p id="warning" hidden role="alert"></p></div></div>
+<div id="tuning" hidden><details id="surfaceOptions" class="group" open>
+<summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="5"/><path d="M7 11l4-4M7 16l5-5"/></svg>Окно и стекло<span aria-hidden="true"></span></summary>
+<div class="groupBody"><label class="line">Рамка окна<input type="checkbox" role="switch" id="windowFrame" checked></label><label class="line">Размытие<input type="checkbox" role="switch" id="glassBlur" checked></label><div class="sliders" id="adjust"></div></div></details><details id="motionOptions" class="group" >
+<summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h7M2 12h5M4 16h6M10 6a7 7 0 1 1 0 12M14 9l4 3-4 3z"/></svg>Анимации<span aria-hidden="true"></span></summary>
+<div class="groupBody"><label class="line">Анимации интерфейса<input type="checkbox" role="switch" id="uiMotion"></label><label class="line">Движение иконок<input type="checkbox" role="switch" id="iconMotion"></label><div class="sliders" id="motionSliders"></div><label class="line">Оптимизация при сворачивании<input type="checkbox" role="switch" id="eco"></label></div></details><details id="artOptions" class="group">
+<summary><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m0 12a6 6 0 0 0 6-6"/></svg>Обложка и свет<span></span></summary>
+<div class="groupBody">
+<label class="line">Живая обложка<input type="checkbox" role="switch" id="animatedCover"></label>
+<label class="line">Блик под курсором<input type="checkbox" role="switch" id="artGlint"></label>
+<label class="line">Жидкий фон обложки<input type="checkbox" role="switch" id="liquidArt"></label>
+<label class="line">Подсветка от обложки<input type="checkbox" role="switch" id="dynamicLight"></label>
+<label class="line">Плавная смена цвета<input type="checkbox" role="switch" id="colorFade"></label>
+<label class="line">Фон в ритме музыки<input type="checkbox" role="switch" id="audioReactive"></label>
+<p class="hint" id="motionHint" hidden>Для анимации фона включи её в разделе «Темы».</p>
+<p class="hint" id="meterHint" role="status" hidden></p>
+</div></details><details id="logoOptions" class="group">
+<summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Логотип<span></span></summary>
+<div class="groupBody">
+<label class="line">Форма<select id="logoShape"><option value="soft">Скруглённая</option><option value="circle">Круг</option><option value="square">Квадрат</option></select></label>
+<label class="line">Цвет полосок<select id="logoBars"><option value="auto">Автоконтраст</option><option value="light">Белый</option><option value="dark">Чёрный</option><option value="custom">Свой цвет</option></select></label>
+<label class="line" hidden>Свой цвет<input type="color" id="barColor"></label>
+<label class="line">Движение<select id="logoBeat"><option value="wave">Волна</option><option value="mirror">Симметрия</option><option value="pulse">Пульс</option><option value="still">Без движения</option></select></label>
+</div></details><details id="playerOptions" class="group" >
+<summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><rect x="11" y="10" width="8" height="7" rx="1.5"/></svg>Мини-плеер<span aria-hidden="true"></span></summary>
+<div class="groupBody"><div class="sliders" id="playerSliders"></div></div></details><details id="islandOptions" class="group" >
+<summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 12h.2M14 11v2M17 10v4"/></svg>Капсула Windows<span aria-hidden="true"></span></summary>
+<div class="groupBody"><label class="line">Показывать капсулу<input type="checkbox" role="switch" id="islandEnabled"></label>
+<details id="islandEvents">
+<summary>События<span id="eventCount"></span></summary>
+<div class="eventList">
+<label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></svg>Смена трека<input type="checkbox" id="islandTrack"></label>
+<label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v14l9-7ZM17 6v12M21 6v12"/></svg>Пауза и продолжение<input type="checkbox" id="islandPause"></label>
+<label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l9 7-9 7ZM12 5l9 7-9 7Z"/></svg>Перемотка клавишами<input type="checkbox" id="islandSeek"></label>
+<label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/></svg>Громкость<input type="checkbox" id="islandVolume"></label>
+<label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h8M7 3v8M13 17h8M4 20 20 4"/></svg>Добавление и удаление<input type="checkbox" id="islandLibrary"></label>
+<label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Мягкий звук<input type="checkbox" id="islandFocus"></label>
+</div></details>
+<label class="line">Внизу экрана<input type="checkbox" role="switch" id="islandBottom"></label><div class="sliders" id="islandSliders"></div><button id="islandTest" class="secondary">Показать пример</button></div></details><p id="islandError" hidden></p></div></div>
+</section>
+</main>
+</div>
+<script src="context.js"></script><script src="lang.js"></script><script src="../core/common.js"></script><script src="glass.js"></script><script src="effects.js"></script><script src="motion.js"></script><script src="inputs.js"></script><script src="sound.js"></script><script src="player.js"></script><script src="card.js"></script><script src="studio.js"></script><script src="popup.js"></script>
+</body></html>
