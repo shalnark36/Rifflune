@@ -50,7 +50,7 @@
 <small><span>1 с</span><span>60 с</span></small>
 <label class="line">Умная пауза · YouTube<input type="checkbox" role="switch" id="smartPause"></label>
 <p id="smartStatus" role="status" class="hint" hidden></p>
-<details id="smartHelp"><summary>Подключить другой браузер</summary><p class="hint">В основном Chrome включи умную паузу. Если модуль Windows не подключён, запусти discord/Discord.cmd с ID основного расширения.</p><p class="hint">Edge, Brave, Vivaldi, Opera и другие браузеры Chromium — в режиме разработчика загрузи распакованную папку youtube внутри расширения. Обнови вкладки YouTube.</p><p class="hint">Firefox — в about:debugging#/runtime/this-firefox загрузи временное дополнение youtube-firefox/manifest.json. После перезапуска повтори.</p><p class="hint">Передаётся только сигнал воспроизведения. Название и адрес видео остаются в браузере.</p></details>
+<details id="smartHelp"><summary>Подключить другой браузер</summary><p class="hint">В основном Chrome включи умную паузу. Для работы между браузерами запусти Rifflune Setup.cmd из папки расширения.</p><p class="hint">Edge, Brave, Vivaldi, Opera и другие браузеры Chromium — в режиме разработчика загрузи распакованную папку youtube внутри расширения. Обнови вкладки YouTube.</p><p class="hint">Firefox — в about:debugging#/runtime/this-firefox загрузи временное дополнение youtube-firefox/manifest.json. После перезапуска повтори.</p><p class="hint">Передаётся только сигнал воспроизведения. Название и адрес видео остаются в браузере.</p></details>
 <label class="line">Блокировать рекламу<input type="checkbox" role="switch" id="ads" checked disabled></label>
 </section></main>
 <main id="diagnostics" hidden>
@@ -91,7 +91,7 @@
 <details id="rpcDiagnostics"><summary>Диагностика подключения</summary><pre id="attempts"></pre><button id="rpcProbe" class="secondary" hidden>Только текст на 60 секунд</button><button id="retry" class="secondary">Переподключить</button></details>
 <details id="setup"><summary>Как подключить</summary>
 <ol id="rpcHelp">
-<li>Закрой Chrome после копирования ID. В папке расширения запусти discord/Discord.cmd от обычного пользователя и вставь ID расширения Chrome.</li>
+<li>Закрой браузеры и запусти Rifflune Setup.cmd из папки расширения. Если ID совпадает, нажми Enter. Иначе вставь ID ниже.</li>
 </ol>
 <code id="rpcChrome"></code>
 <button class="secondary" id="copyExtension">Скопировать ID расширения</button>
@@ -99,9 +99,9 @@
 <li>Открой настольный Discord. Нажми «Создать приложение», задай имя Rifflune и скопируй Application ID из General Information.</li>
 <li>Вставь числовой Application ID в поле выше, включи Rich Presence и запусти музыку в VK.</li>
 </ol>
-<details id="powershellHelp"><summary>PowerShell запретил запуск?</summary>
-<p>Проверь источник и содержимое файлов. Если доверяешь архиву, открой его свойства, выбери «Разблокировать», если доступно, и распакуй заново. Запусти обновлённый Discord.cmd.</p>
-<p>Если ошибка осталась, открой PowerShell и выполни Get-ExecutionPolicy -List. Если сценарии запрещены политикой организации, обратись к администратору.</p>
+<details id="powershellHelp"><summary>Модуль не запускается?</summary>
+<p>Полностью распакуй ZIP. Нужны Windows x64, .NET Framework 4.x и Microsoft Edge WebView2 Runtime.</p>
+<p>После переноса папки проверь ID в chrome://extensions и повтори установку. Подробности в WINDOWS.md.</p>
 </details></details>
 </section>
 </main>

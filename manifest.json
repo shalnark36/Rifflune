@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Rifflune",
-  "version": "4.5.3",
+  "version": "4.5.4",
   "minimum_chrome_version": "116",
   "description": "Управление музыкой ВКонтакте с клавиатуры.",
   "permissions": [

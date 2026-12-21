@@ -1,22 +1,23 @@
 ![Rifflune — плеер для музыки ВКонтакте](docs/banner.png)
 
 <p align="center">
-  <strong><a href="https://github.com/shalnark36/Rifflune/releases/download/v4.5.3/Rifflune-4.5.3-release.zip">Скачать Rifflune 4.5.3 для Chrome</a></strong> ·
+  <strong><a href="https://github.com/shalnark36/Rifflune/releases/download/v4.5.4/Rifflune-4.5.4-release.zip">Скачать Rifflune 4.5.4 для Chrome</a></strong> ·
   <a href="https://github.com/shalnark36/Rifflune/releases/latest">Последний релиз</a> ·
-  <a href="discord/Guide.md">Windows и Discord</a>
+  <a href="WINDOWS.md">Плеер и капсула Windows</a> ·
+  <a href="discord/Guide.md">Discord и YouTube</a>
 </p>
 
 # Rifflune — расширение для музыки ВКонтакте в Chrome
 
 Оставьте трек играть на **vk.ru** или **vk.com** и переключайте музыку глобальными горячими клавишами из любой программы. В плеере можно настроить восьмиполосный эквалайзер, подобрать тему под обложку и включить умную паузу для YouTube.
 
-**Для Windows** доступен [дополнительный модуль](discord/Guide.md). Он позволяет закрепить мини-плеер поверх окон и показывать текущий трек в профиле Discord через Rich Presence.
+**Для Windows** доступен [дополнительный модуль](WINDOWS.md). Он позволяет закрепить мини-плеер поверх окон и показывать текущий трек в профиле Discord через Rich Presence.
 
 **English** · Rifflune is a VK Music player for Chrome with global hotkeys, an eight-band equalizer and automatic pause for YouTube. The optional Windows module adds an always-on-top player and Discord Rich Presence.
 
 ## Установка в Google Chrome
 
-1. [Скачайте ZIP с расширением](https://github.com/shalnark36/Rifflune/releases/download/v4.5.3/Rifflune-4.5.3-release.zip) и распакуйте в постоянную папку.
+1. [Скачайте ZIP с расширением](https://github.com/shalnark36/Rifflune/releases/download/v4.5.4/Rifflune-4.5.4-release.zip) и распакуйте в постоянную папку.
 2. Откройте Chrome 116 или новее, перейдите на `chrome://extensions` и включите **Режим разработчика**.
 3. Нажмите **Загрузить распакованное расширение** и выберите папку **Rifflune**. Проверьте, что в ней есть **manifest.json** и папки **core** и **ui**.
 4. Обновите вкладку VK, включите трек и нажмите на значок Rifflune. Интерфейс доступен на русском и английском языках.
@@ -67,13 +68,13 @@
 
 <p align="center"><img src="docs/player.png" width="394" alt="Плавающий плеер поверх окон Windows"></p>
 
-Для плавающего плеера, капсулы уведомлений, Discord Rich Presence и связи с другим браузером потребуется [установить локальный модуль](discord/Guide.md). Он собирается из исходников на вашем ПК. Нужны Windows x64, .NET Framework 4.x и Microsoft Edge WebView2 Runtime.
+Для плавающего плеера, капсулы уведомлений, Discord Rich Presence и связи с другим браузером потребуется [установить локальный модуль](WINDOWS.md). Закройте браузеры, запустите **Rifflune Setup.cmd** из корня распакованной папки и подтвердите ID расширения. PowerShell и права администратора не нужны. [Настройка Discord и YouTube](discord/Guide.md). Нужны Windows x64, .NET Framework 4.x и Microsoft Edge WebView2 Runtime.
 
 Для активности в Discord создайте собственное приложение Discord. Секрет приложения и токен аккаунта не нужны. Для капсулы и плавающего плеера Discord не требуется.
 
 ## Обновление и удаление
 
-Замените файлы в той же папке, нажмите кнопку перезагрузки в `chrome://extensions` и обновите вкладки VK. Если обновился модуль Windows, повторите его установку. Для удаления модуля введите `remove` в `discord\Discord.cmd` после закрытия браузеров. Само расширение удаляется через Chrome.
+Замените файлы в той же папке, нажмите кнопку перезагрузки в `chrome://extensions` и обновите вкладки VK. Если обновился модуль Windows, повторите его установку. Для удаления модуля введите `remove` в `Rifflune Setup.cmd` после закрытия браузеров. Само расширение удаляется через Chrome.
 
 [Данные и разрешения](PRIVACY.md) · [Компоненты сторонних разработчиков](THIRD_PARTY.md)
 

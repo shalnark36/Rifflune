@@ -223,18 +223,21 @@ const windowsPlayer=(()=>{
     if(!port){
       deliveredArt.clear();
       const p=port=chrome.runtime.connectNative('ru.vkpulse.discord');
-      let shown=false;
+      let shown=false,renderError=false;
       p.onDisconnect.addListener(()=>{
         const error=chrome.runtime.lastError;
         if(port!==p)return;
         port=null;
-        if(error||!shown)chrome.storage.session.set({islandError:'Проверь модуль Windows версии 4.5.0'});
+        if(!renderError&&(error||!shown))chrome.storage.session.set({islandError:/forbidden/i.test(error?.message||'')?'ID расширения не совпадает. Запусти Rifflune Setup.cmd и вставь ID из chrome://extensions.':'Нет связи с модулем Windows. Закрой браузеры и запусти Rifflune Setup.cmd из папки расширения.'});
         if(floating)toggle(false);
       });
       p.onMessage.addListener(m=>{
         if(port!==p)return;
-        if(m.status==='render-error')chrome.storage.session.set({islandError:'Ошибка WebView2. Проверь модуль Windows 4.5.0 и Microsoft Edge WebView2 Runtime.'});
-        if(m.status==='shown'){shown=true;chrome.storage.session.set({islandError:''})}
+        if(m.status==='render-error'){
+          renderError=true;
+          chrome.storage.session.set({islandError:'Ошибка WebView2. Проверь Microsoft Edge WebView2 Runtime и повтори установку модуля.'});
+        }
+        if(m.status==='shown'){shown=true;renderError=false;chrome.storage.session.set({islandError:''})}
         if(m.status==='closed'){floating=false;syncFilter();chrome.storage.session.set({floating:false});if(!settings.islandEnabled)close()}
         if(m.command&&floating){
           if(m.command==='compact'&&typeof m.active==='boolean'){
