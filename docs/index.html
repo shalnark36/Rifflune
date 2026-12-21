@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifflune — расширение для музыки ВКонтакте в Chrome</title>
+<meta name="description" content="Скачайте Rifflune для Google Chrome. Переключайте музыку ВК горячими клавишами, настраивайте эквалайзер и показывайте трек в Discord. Инструкция по установке.">
+<link rel="canonical" href="https://shalnark36.github.io/Rifflune/">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#090c16">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Rifflune — плеер для музыки ВКонтакте">
+<meta property="og:description" content="Горячие клавиши, эквалайзер и плавающий плеер. Бесплатное расширение для Chrome.">
+<meta property="og:url" content="https://shalnark36.github.io/Rifflune/">
+<meta property="og:image" content="https://shalnark36.github.io/Rifflune/banner.png">
+<meta property="og:image:alt" content="Rifflune — плеер для музыки ВКонтакте">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rifflune","url":"https://shalnark36.github.io/Rifflune/","image":"https://shalnark36.github.io/Rifflune/icon.png","applicationCategory":"BrowserApplication","softwareRequirements":"Google Chrome 116+","inLanguage":["ru","en"],"softwareVersion":"4.5.3","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/shalnark36/Rifflune/releases/download/v4.5.3/Rifflune-4.5.3-release.zip"}
+</script>
+<style>
+*{box-sizing:border-box}html{background:#090c16;color:#f6f7ff;font:17px/1.6 "Segoe UI",Arial,sans-serif;--accent:#8feaf7;--glow:#166cac}
+body{margin:0}header,main,footer{width:min(1120px,90%);margin:auto}a{color:var(--accent);text-underline-offset:4px}a:hover{color:white}
+header,footer,.brand,nav,.actions,.switch{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:24px 0;font-size:15px}
+header{border-bottom:1px solid #ffffff17}.brand{gap:11px;color:white;font-size:21px;font-weight:750;letter-spacing:-.7px}nav a,.brand{text-decoration:none}nav a{color:#d8dced}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:80px 0 90px}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.04em}h1{font-size:clamp(42px,5.1vw,72px)}h1 span{display:block;color:var(--accent)}
+p,li{color:#bdc5d9}p{margin:16px 0}.lead{max-width:510px;font-size:19px;margin:24px 0 32px}.eyebrow{font-size:13px;font-weight:650;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin:0 0 20px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--accent);padding:14px 22px;color:#081522;border-radius:16px;font-weight:700;text-decoration:none}.cta:hover{background:white;color:#081522}
+small{display:block;margin-top:12px;color:#aab5cd}.preview{min-width:0;position:relative;isolation:isolate;text-align:center}
+.preview:before{content:"";position:absolute;inset:-12% -6%;background:radial-gradient(ellipse,var(--glow),transparent 70%);opacity:.66;z-index:-1}
+.shot{display:block;position:relative;margin:auto;width:min(100%,394px);aspect-ratio:394/332;overflow:hidden;border-radius:32px;box-shadow:0 22px 65px #020416aa;mask-image:linear-gradient(black 80%,transparent)}
+.shot img{display:block;width:100%}.switch{justify-content:center;gap:6px;margin-top:14px}
+button{border:1px solid transparent;color:#c5cde4;background:transparent;padding:8px 14px;cursor:pointer;border-radius:24px;font:inherit;font-size:15px}
+button:hover{background:#ffffff10}button[aria-pressed=true]{color:white;border-color:#ffffff38;background:#ffffff14}
+h2{font-size:clamp(31px,4vw,46px)}h3{font-size:23px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:32px 0 76px}
+article{border-top:1px solid #ffffff29;padding-top:18px}article b{color:var(--accent);font-size:14px}
+#install{background:linear-gradient(115deg,#161f34,#111323);padding:clamp(22px,5vw,56px);border-radius:28px}
+ol{padding-left:22px;margin-bottom:0}li{margin-top:14px;padding-left:9px}li::marker{color:var(--accent);font-weight:bold}strong,code{color:white}code{overflow-wrap:anywhere}
+.windows{display:flex;gap:6%;align-items:center;margin:72px 0}.windows img{width:min(42%,394px)}
+footer{border-top:1px solid #ffffff17;color:#bcc6d8}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr;gap:32px}.hero{padding:42px 0 60px}.windows{flex-direction:column;align-items:start;gap:24px}.windows img{width:min(100%,394px)}.grid{gap:12px;margin-bottom:40px}header{gap:10px}nav,.actions{gap:16px}.actions{font-size:16px}.lead{font-size:17px}.preview:before{inset:-10% -4%}header nav a:first-child{display:none}}
+@media(max-width:420px){header nav{gap:12px;font-size:14px}.brand{font-size:18px;gap:6px}.brand img{width:30px;height:30px}button{padding:7px 10px}.actions{gap:14px}.cta{padding:12px 16px}footer{gap:12px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="icon.png" width="36" height="36" alt="">Rifflune</a><nav><a href="#features">Возможности</a><a href="#install">Установка</a><a href="https://github.com/shalnark36/Rifflune">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="eyebrow">Rifflune · Расширение для Chrome</p>
+<h1>Музыка ВКонтакте <span>под рукой</span></h1>
+<p class="lead">Переключайте треки, меняйте громкость и добавляйте песни в «Мою музыку», пока работаете в другой программе.</p>
+<div class="actions"><a class="cta" href="https://github.com/shalnark36/Rifflune/releases/download/v4.5.3/Rifflune-4.5.3-release.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Скачать ZIP</a><a href="#install">Как установить</a></div>
+<small>Бесплатно · Версия 4.5.3 · Chrome 116+ · RU / EN</small></div>
+<div class="preview"><a class="shot" href="flow.png" title="Открыть полный снимок"><img src="flow.png" alt="Плеер Rifflune в теме Поток" fetchpriority="high"></a>
+<div class="switch" role="group" aria-label="Превью тем"><button aria-pressed="true" data-image="flow" data-tone="#8feaf7" data-glow="#166cac">Поток</button><button aria-pressed="false" data-image="vinyl" data-tone="#ffcb95" data-glow="#9b4726">Vinyl</button><button aria-pressed="false" data-image="aurora" data-tone="#b3baff" data-glow="#4735aa">Сияние</button></div></div>
+</section>
+<section id="features"><h2>Как управлять музыкой ВК</h2>
+<div class="grid"><article><b>01 / Клавиши</b><h3>Пауза из любого окна</h3><p>Нажмите Ctrl + Shift + 2, чтобы остановить трек или продолжить. Сочетания с 1 и 3 переключают песни, с 6 — добавляют трек в библиотеку или убирают его.</p></article>
+<article><b>02 / Звук</b><h3>Восемь полос эквалайзера</h3><p>Выберите готовую настройку или отрегулируйте частоты вручную. Для работы под музыку включите «Мягкий звук», чтобы приглушить высокие частоты.</p></article>
+<article><b>03 / YouTube</b><h3>Умная пауза</h3><p>Разрешите доступ к YouTube в настройках. Когда начнётся видео, Rifflune приостановит музыку. После остановки видео вернётся только тот трек, который расширение поставило на паузу.</p></article></div></section>
+<section id="install"><h2>Как установить Rifflune в Chrome</h2><ol>
+<li>Скачайте <a href="https://github.com/shalnark36/Rifflune/releases/latest">архив релиза</a> и распакуйте в постоянную папку.</li>
+<li>Откройте <code>chrome://extensions</code> и включите <strong>Режим разработчика</strong>.</li>
+<li>Нажмите <strong>Загрузить распакованное расширение</strong>. Выберите папку Rifflune, в которой лежит <code>manifest.json</code>.</li>
+<li>Обновите вкладку vk.ru или vk.com и запустите трек. Для управления из других программ выберите глобальный режим в <code>chrome://extensions/shortcuts</code>.</li></ol></section>
+<section class="windows"><div><h2>Плавающий плеер и Discord Rich Presence</h2><p>В Windows x64 можно закрепить плеер поверх окон, включить капсулу уведомлений и показывать в Discord трек, который вы слушаете. Эти функции подключаются отдельно.</p><a href="https://github.com/shalnark36/Rifflune/blob/main/discord/Guide.md">Подключить модуль Windows →</a></div><img src="player.png" loading="lazy" alt="Плавающий мини-плеер Rifflune поверх окон Windows"></section>
+</main>
+<footer>Rifflune · Независимый проект<nav><a href="https://github.com/shalnark36/Rifflune/blob/main/PRIVACY.md">Данные и разрешения</a><a href="https://github.com/shalnark36/Rifflune/issues">Сообщить об ошибке</a></nav></footer>
+<script>
+const shot=document.querySelector('.shot'), img=shot.querySelector('img'), buttons=document.querySelectorAll('.switch button');
+for(const button of buttons)button.onclick=()=>{
+  for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
+  img.src=shot.href=button.dataset.image+'.png';
+  img.alt='Rifflune · '+button.textContent;
+  document.documentElement.style.setProperty('--accent',button.dataset.tone);
+  document.documentElement.style.setProperty('--glow',button.dataset.glow);
+};
+</script>
+</body></html>
