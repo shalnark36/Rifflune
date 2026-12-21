@@ -6,7 +6,13 @@
   <a href="discord/Guide.md">Windows и Discord</a>
 </p>
 
-**Rifflune** позволяет переключать треки ВКонтакте из любой программы. Оставьте музыку играть в открытой вкладке **vk.ru** или **vk.com** и управляйте ей горячими клавишами. В Windows можно закрепить небольшой плеер поверх других окон.
+# Rifflune — расширение для музыки ВКонтакте в Chrome
+
+Оставьте трек играть на **vk.ru** или **vk.com** и переключайте музыку глобальными горячими клавишами из любой программы. В плеере можно настроить восьмиполосный эквалайзер, подобрать тему под обложку и включить умную паузу для YouTube.
+
+**Для Windows** доступен [дополнительный модуль](discord/Guide.md). Он позволяет закрепить мини-плеер поверх окон и показывать текущий трек в профиле Discord через Rich Presence.
+
+**English** · Rifflune is a VK Music player for Chrome with global hotkeys, an eight-band equalizer and automatic pause for YouTube. The optional Windows module adds an always-on-top player and Discord Rich Presence.
 
 ## Установка в Google Chrome
 
