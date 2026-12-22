@@ -4,8 +4,8 @@ globalThis.pulsePlayer=async $=>{
   const render=PulseMotion.player($,send);
   const sound=PulseSound($,send);
   const prefs=await PulseContext.local.get({cutoff:800,eqBands:Array(8).fill(0),smartPause:false});
-  const audio=await PulseContext.session.get(['eqTab','eqError','youtubeActive','youtubeBridge']);
-  sound({cutoff:prefs.cutoff,eqBands:prefs.eqBands,eqOn:Number.isInteger(audio.eqTab),eqError:!!audio.eqError});
+  const audio=await PulseContext.session.get(['focusTab','eqTab','eqError','youtubeActive','youtubeBridge']);
+  sound({focusOn:Number.isInteger(audio.focusTab),cutoff:prefs.cutoff,eqBands:prefs.eqBands,eqOn:Number.isInteger(audio.eqTab),eqError:!!audio.eqError});
   const smart=$('smartPause'),status=$('smartStatus');
   function showSmart(){
     status.hidden=!smart.checked;
@@ -34,6 +34,7 @@ globalThis.pulsePlayer=async $=>{
     if(area==='local'&&c.eqBands)sound({eqBands:c.eqBands.newValue});
     if(area==='local'&&c.smartPause){smart.checked=!!c.smartPause.newValue;showSmart()}
     if(area!=='session')return;
+    if(c.focusTab)sound({focusOn:Number.isInteger(c.focusTab.newValue)});
     if(c.eqTab)sound({eqOn:Number.isInteger(c.eqTab.newValue)});
     if(c.eqError)sound({eqError:!!c.eqError.newValue});
     if(c.youtubeBridge||c.youtubeActive){

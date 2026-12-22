@@ -249,7 +249,19 @@ globalThis.PulseSound=($,send,resize=()=>{})=>{
     if(final){clearTimeout(timer);flush()}else timer??=setTimeout(flush,72);
   }
   paint();
+  const soft=$('softToggle');
+  soft.onchange=async()=>{
+    const active=soft.checked;
+    soft.disabled=true;
+    try{
+      if(await emit('focus-toggle',{active})===false){
+        soft.checked=!active;focusNote.hidden=false;
+        PulseLang.label(focusNote,'Открой активную вкладку VK с музыкой');
+      }else focusNote.hidden=true;
+    }finally{soft.disabled=false}
+  };
   return data=>{
+    if(typeof data?.focusOn==='boolean')soft.checked=data.focusOn;
     if(!data)return;
     if(Number.isInteger(data.cutoff)&&!draggingHz){
       cutoff.value=data.cutoff;showHz();

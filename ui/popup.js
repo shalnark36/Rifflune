@@ -123,7 +123,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSho
 const glass=$('glass');
 const prefs=await PulseContext.local.get({panelMemory:{},autoColor:false,photoTint:35,windowFrame:true,glassBlur:true,uiMotion:!matchMedia('(prefers-reduced-motion: reduce)').matches,theme:'Лагуна',themeColors:{},themeMotion:{},custom:'#45e5c4',motion:true,backgroundImage:null});
 // Keep only navigation state, never form contents, account IDs or music data.
-const viewNames=['controls','design','discord','stats','settings','diagnostics'];
+const viewNames=['controls','design','discord','stats','settings','help'];
 const memory=window.panelMemory={...prefs.panelMemory};
 const offsets={...memory.offsets};
 const remember=window.rememberPanel=changes=>{
@@ -198,7 +198,7 @@ playing=state.musicPlaying===true;logoVolume=state.musicVolume??0;
 syncLogo();
 function paint(){
   if($('backgroundSpeed'))$('backgroundSpeed').disabled=!$('motion').checked;
-  const usingCover=auto.checked&&Pulse.hasCover();
+  const usingCover=auto.checked;
   const [a,b,c]=Pulse.colors(name,null,colors,auto.checked);
   $('color').value=a;
   $('color').parentElement.hidden=auto.checked;
@@ -312,7 +312,7 @@ function selectView(next,initial=false){
   if(next==='stats')window.refreshStats?.();
   nav.dataset.page=next;
   $('settingsButton').setAttribute('aria-pressed',String(next==='settings'));
-  $('devButton').setAttribute('aria-pressed',String(next==='diagnostics'));
+  $('helpButton').setAttribute('aria-pressed',String(next==='help'));
   for(const btn of tabs)btn.setAttribute('aria-selected',String(btn.dataset.tab===next));
   if(initial||!ui.checked){
     outgoing.hidden=true;
@@ -432,7 +432,7 @@ const showLog=events=>{
 };
 async function refreshDev(){
   $('debugTools').hidden=!dev.checked;
-  $('devButton').classList.toggle('enabled',dev.checked);
+
   showLog((await PulseContext.session.get('events')).events);
 }
 dev.checked=(await PulseContext.local.get('developer')).developer===true;
@@ -463,10 +463,7 @@ $('copyLog').onclick=async()=>{
   setTimeout(()=>PulseLang.label($('copyLog'),'Скопировать'),2000);
 };
 $('settingsButton').onclick=()=>selectView(current==='settings'?'controls':'settings');
-$('devButton').onclick=()=>{
-  if(current==='diagnostics')selectView('controls');
-  else{selectView('diagnostics');refreshDev()}
-};
+$('helpButton').onclick=()=>selectView(current==='help'?'controls':'help');
 const rpc=$('rpcEnabled'),appId=$('rpcId');
 const labels={
   paused:'На паузе · показ выключен',off:'Активность выключена',idle:'Жду воспроизведения в VK',metadata:'Жду данные трека от VK',
@@ -477,7 +474,6 @@ const labels={
 function rpcLabel(status){
   PulseLang.label($('rpcStatus'),labels[status]||labels.off);
   $('rpcStatus').dataset.state=status;
-  if(status==='missing')$('setup').open=true;
   PulseLang.label($('rpcSave'),rpc.checked?'Сохранить':'Подключить');
 }
 $('rpcChrome').textContent=PulseContext.sync(()=>chrome.runtime.id,'');
@@ -557,19 +553,21 @@ await PulseStudio($,glass,opts=>{
 });
 const details=[...document.querySelectorAll('details[id]:not(.group)')];
 for(const item of details){
-  if(typeof memory.details?.[item.id]==='boolean'&&!(item.id==='setup'&&$('rpcStatus').dataset.state==='missing'))
+  if(typeof memory.details?.[item.id]==='boolean')
     item.open=memory.details[item.id];
   item.addEventListener('toggle',()=>{
-    if(!restoring)remember({details:Object.fromEntries(details.map(d=>[d.id,d.open]))});
+    if(!restoring)remember({details:Object.fromEntries(details.map(d=>[d.id,d.open&&!d.hasAttribute('data-closing')]))});
   });
 }
 PulseInputs.install($);
+installSharing($,embedded?key:null);
 window.restoreSound?.(memory.drawer);
+if(memory.view==='diagnostics')memory.view='settings';
 if(viewNames.includes(memory.view))selectView(memory.view,true);
 if(!PulseContext.live())return;
 document.documentElement.hidden=false;
 placePanes();
-const scrollAreas={themes:$('themes'),tuning:$('tuning'),discordPane:document.querySelector('#discord section+section'),
+const scrollAreas={settingsList:$('settingsList'),guideList:$('guideList'),themes:$('themes'),tuning:$('tuning'),discordPane:document.querySelector('#discord section+section'),
   rankings:$('rankings'),journal:$('journal'),attempts:$('attempts')};
 let saveTimer;
 function saveScroll(key,node){

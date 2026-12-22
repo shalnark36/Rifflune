@@ -93,7 +93,7 @@
 #glass #transport #library[data-state=removed]{color:#ffb6bd;box-shadow:inset 0 0 0 1.5px currentColor}
 #libraryIcon{transform-origin:12px 12px}
 #glass #transport svg{width:19px;height:19px}
-#settingsButton[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 1px currentColor}
+:is(#settingsButton,#helpButton)[aria-pressed=true]{color:var(--ink)}
 nav[data-page=settings]::before{opacity:0}
 #activeFilter{display:grid;grid-template-columns:auto minmax(0,1fr) 64px;gap:12px;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #ffffff1a}
 #cutoffLabel{font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
@@ -121,8 +121,8 @@ nav[data-page=settings]::before{opacity:0}
 #glass[data-fx="Дождь"]:not(.photo) header{text-shadow:0 2px 6px #000b}
 
 #glass[data-fx="Дождь"]:not(.photo) #scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03191f90,transparent 19%)}
-#glass[data-fx="Дождь"]:not(.photo) header button{background-color:#05253161}
-#glass[data-fx="Дождь"]:not(.photo) nav{background-color:#0a2335b0}
+
+#glass[data-fx="Дождь"]:not(.photo,.custom-color) nav{background-color:rgb(0 0 0 / 40%)}
 
 #discord section > .line:first-child{margin-top:0;padding-top:0;border-top:0}
 #themeSliders label,#photoControl{display:grid;grid-template-columns:112px minmax(0,1fr) 52px;gap:8px;align-items:center;margin-top:12px}
@@ -174,14 +174,9 @@ html.popup{width:394px;max-height:600px;overflow-y:auto}
 html.popup body{min-height:0;display:block;max-height:600px;overflow-y:auto;scrollbar-width:none;border-radius:var(--radius,30px)}
 @media(max-width:345px){html:not(.desktop) #glass #transport button{width:30px;height:30px}}
 
-#setup ol{margin:8px 0;padding-left:22px;font-size:13px;font-weight:400;line-height:1.45}
-#setup li{padding-left:3px;margin:6px 0}
-#setup li::marker{font-weight:700;color:var(--ink)}
-#setup code{font-size:12px;letter-spacing:.1px;text-align:center;padding:6px 0}
 #copyExtension{width:100%;height:34px;font-size:13px}
 #discord section+section{max-height:335px}
 #discord details summary{cursor:pointer}
-#discord #powershellHelp{padding:1px 9px 10px;background:#02112452;border-radius:12px}
 
 #glass[data-fx="Океан"]:not(.photo) #scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03203677,transparent 26%,#02142a33)}
 #glass[data-fx="Океан"]:not(.photo) #light{opacity:1}
@@ -190,7 +185,6 @@ html.popup body{min-height:0;display:block;max-height:600px;overflow-y:auto;scro
 #glass[data-fx="Океан"]:not(.photo) .pane{background-color:#01182c91}
 #glass[data-fx="Океан"]:not(.photo) header{text-shadow:0 1px 5px #002835}
 #discord section+section:has(details[open]){max-height:350px;padding-bottom:24px}
-#discord #setup[open]{margin-bottom:12px}
 #discord #rpcHelp{margin-top:10px}
 
 /* Preserve album art and theme swatches. Only the selected surface inherits the tint. */
@@ -211,8 +205,6 @@ html.popup body{min-height:0;display:block;max-height:600px;overflow-y:auto;scro
 #glass.custom-color #tuning .group[open]{background:linear-gradient(135deg,#ffffff12,#0001),#0003}
 #glass.custom-color #presets button[aria-pressed=true]{background:var(--ink)}
 #glass.custom-color #discord #rpcSave{background:var(--ink)}
-#glass.custom-color #discord #powershellHelp{background:#0003}
-#glass.custom-color #discord #rpcChrome{color:var(--ink)}
 
 #controls .drawer{z-index:1;overflow:clip;overflow-clip-margin:4px}
 
@@ -322,23 +314,14 @@ html:is(.popup,.compact) #glass:has(#controls:not([hidden])){
 #glass.ui-motion #now :is(#trackTitle,#trackArtist){transition:opacity .15s}
 
 
-/* The liquid layer moves two differently cropped copies of the decoded art.
-   Only the transforms move. There is no per-frame canvas readback. */
+
 @property --art-lamp{syntax:"<color>";inherits:true;initial-value:transparent}
 #glass.ui-motion:not(.cut-color){transition:--a var(--fade),--b var(--fade),--c var(--fade),--art-lamp var(--fade)}
 #glass.cut-color{transition:none}
-.liquidLayer,.beatGlow{position:absolute;pointer-events:none;inset:0;z-index:1}
-.liquidLayer img{position:absolute;object-fit:cover;inset:-12%;width:124%;height:124%;opacity:.57;filter:blur(32px) saturate(155%) brightness(.77)}
-.liquidLayer img+img{mix-blend-mode:screen;opacity:.5;inset:-10% -30% auto auto;width:106%;height:87%;border-radius:50%;filter:blur(48px) saturate(178%)}
-.motion .liquidLayer img{animation:liquidTurn calc(var(--bg-duration,10s)*1.8) ease-in-out infinite alternate}
-.motion .liquidLayer img+img{animation-name:liquidPool;animation-duration:calc(var(--bg-duration,10s)*1.23)}
-@keyframes liquidTurn{from{transform:translate(-5%,3%) rotate(-12deg) scale(1.15)}to{transform:translate(6%,-5%) rotate(16deg) scale(1.31)}}
-@keyframes liquidPool{0%{transform:scaleX(-1) translate(5%,25%) rotate(-35deg)}55%{transform:scaleX(-1) translate(35%,-3%) rotate(15deg)}100%{transform:scaleX(-1) translate(45%,22%) rotate(70deg)}}
-#glass[data-sleep="1"] .liquidLayer img{animation-play-state:paused}
+.beatGlow{position:absolute;pointer-events:none;inset:0;z-index:1}
 .beatGlow{z-index:2;opacity:0;mix-blend-mode:screen;transition:opacity 115ms ease-out,transform 160ms ease-out;
  background:radial-gradient(ellipse at 2% 20%,var(--a),transparent 48%),radial-gradient(ellipse at 97% 36%,var(--c),transparent 50%),radial-gradient(ellipse at 70% 91%,var(--a),transparent 42%)}
-#glass:not(.motion) :is(.beatGlow,.liquidLayer){display:none}
-#glass.photo .liquidLayer{filter:opacity(var(--tint,.35))}
+#glass:not(.motion) .beatGlow{display:none}
 #glass.photo.cast-light #scene:after{opacity:var(--tint,.35)}
 #glass.photo .beatGlow{filter:opacity(var(--tint,.35))}
 #glass.cast-light #art:has(#cover:not([hidden])){box-shadow:0 6px 26px color-mix(in srgb,var(--art-lamp) 52%,transparent),0 0 56px color-mix(in srgb,var(--art-lamp) 31%,transparent)}
@@ -463,3 +446,10 @@ html.popup #stats section+section{margin-top:6px}
 html.popup #rankings{max-height:90px}
 html.popup #rankings .rankRow{min-height:45px;padding-block:2px}
 html.popup #stats #hours{height:40px}
+
+#guide3 #rpcChrome{font:12px Consolas,monospace;text-align:center;padding:0 0 8px;overflow-wrap:anywhere;color:var(--ink)}
+#guide3 #copyExtension{margin-bottom:12px}
+
+#softRow{margin-top:8px;justify-content:space-between;font-size:13px;font-weight:600}
+#guideList #rpcDiagnostics .secondary{width:100%;margin-bottom:9px}
+#guideList #attempts{padding:10px;border-radius:12px;background:#0003;user-select:text}

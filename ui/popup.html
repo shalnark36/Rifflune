@@ -31,11 +31,11 @@
 </g>
 </svg></button>
 <button id="languageButton" title="Переключить на английский" aria-label="Переключить на английский"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3M12 5c-1 5-4 9-9 12M5 8c1.4 3.2 3.6 5.7 6.5 7.4M12 22l5-12 5 12M14 18h6"/></svg></button>
-<button id="settingsButton" title="Настройки звука и рекламы" aria-label="Настройки звука и рекламы" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 3l.4-1h3.2l.7 2.4 2 .9 2.3-1.1 2.1 2.4-1.2 2.2.7 2 2 .7v3l-2.3.6-1 1.8.8 2.2-2.3 2-2.1-1.2-2 .6-.7 1.8H10l-.6-2.1-2-.9-2.1.9L3 18l1.2-2.2-.8-2-2-.7v-2.9l2.4-.7.8-1.9-.9-2 2.2-2.1 2.1 1 1.7-.6Z"/><circle cx="12" cy="12" r="3.6"/></svg></button>
-<button id="devButton"  title="Диагностика" aria-label="Диагностика" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></button>
+<button id="helpButton" title="Справка" aria-label="Справка" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 8a4.2 4.2 0 1 1 6.35 3.6C12.6 12.5 12 13 12 15"/><circle cx="12" cy="19" r="1.25" fill="currentColor" stroke="none"/></svg></button>
+<button id="settingsButton" title="Настройки" aria-label="Настройки" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 3l.4-1h3.2l.7 2.4 2 .9 2.3-1.1 2.1 2.4-1.2 2.2.7 2 2 .7v3l-2.3.6-1 1.8.8 2.2-2.3 2-2.1-1.2-2 .6-.7 1.8H10l-.6-2.1-2-.9-2.1.9L3 18l1.2-2.2-.8-2-2-.7v-2.9l2.4-.7.8-1.9-.9-2 2.2-2.1 2.1 1 1.7-.6Z"/><circle cx="12" cy="12" r="3.6"/></svg></button>
 <button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
 <nav><button data-tab="controls" aria-selected="true">Плеер</button><button data-tab="design">Оформление</button><button data-tab="discord" aria-selected="false">Discord</button><button data-tab="stats" aria-selected="false">Статистика</button></nav>
-<main id="settings" hidden><section><h3>Звук и реклама</h3>
+<main id="settings" hidden><section><div id="settingsList"><h3>Звук и реклама</h3>
 <label class="line" for="step">Шаг громкости <output for="step" id="value">5%</output></label>
 <div class="step-control" style="--fill:21.05263%">
 <input id="step" type="range" min="1" max="20" value="5" disabled>
@@ -50,11 +50,20 @@
 <small><span>1 с</span><span>60 с</span></small>
 <label class="line">Умная пауза · YouTube<input type="checkbox" role="switch" id="smartPause"></label>
 <p id="smartStatus" role="status" class="hint" hidden></p>
-<details id="smartHelp"><summary>Подключить другой браузер</summary><p class="hint">В основном Chrome включи умную паузу. Для работы между браузерами запусти Rifflune Setup.cmd из папки расширения.</p><p class="hint">Edge, Brave, Vivaldi, Opera и другие браузеры Chromium — в режиме разработчика загрузи распакованную папку youtube внутри расширения. Обнови вкладки YouTube.</p><p class="hint">Firefox — в about:debugging#/runtime/this-firefox загрузи временное дополнение youtube-firefox/manifest.json. После перезапуска повтори.</p><p class="hint">Передаётся только сигнал воспроизведения. Название и адрес видео остаются в браузере.</p></details>
+
 <label class="line">Блокировать рекламу<input type="checkbox" role="switch" id="ads" checked disabled></label>
-</section></main>
-<main id="diagnostics" hidden>
-<section>
+<div id="sharePrefs">
+<h3>Обмен настройками</h3>
+<div class="actions">
+<button class="secondary" id="importPrefs" aria-expanded="false" aria-controls="shareBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Импорт</button>
+<button class="secondary" id="exportPrefs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Экспорт</button>
+</div>
+<div id="shareBox" hidden>
+<textarea id="shareKey" rows="3" maxlength="2048" placeholder="RFL1.…" aria-label="Ключ настроек" spellcheck="false" autocomplete="off"></textarea>
+<div id="shareStatus" role="status"></div><button class="secondary" id="shareAction" disabled></button>
+
+</div></div>
+<div id="devSection">
 <label>Режим разработчика<input type="checkbox" role="switch" id="devMode"></label>
 <div id="debugTools" hidden>
 <button class="secondary" id="probe">Проверить без добавления</button>
@@ -62,9 +71,23 @@
 <pre id="journal" tabindex="0"></pre>
 <div class="actions"><button class="secondary" id="copyLog">Скопировать</button><button class="secondary" id="clearLog">Очистить</button></div>
 <p>Последние 100 событий хранятся до закрытия браузера. Выключение режима очищает журнал.</p>
-</div>
+</div></div></div>
 </section>
 </main>
+<main id="help" hidden><section><h3>Подключение и помощь</h3><div id="guideList"><details id="guide1"><summary><span aria-hidden="true">01</span>Запусти музыку в VK</summary><ol><li>Если панель уже открыта, расширение установлено. Закрепи Rifflune через значок пазла в Chrome.</li><li>Открой vk.ru или vk.com, войди в аккаунт и запусти трек. Оставь эту вкладку открытой.</li><li>Нажми значок Rifflune, затем логотип слева вверху. На вкладке «Плеер» проверь название трека и нажми паузу, затем воспроизведение.</li><li>Пустой плеер? Обнови вкладку VK. В chrome://extensions открой «Сведения» Rifflune и проверь доступ к сайту.</li></ol></details>
+<details id="guide2"><summary><span aria-hidden="true">02</span>Назначь горячие клавиши</summary><ol><li>В «Плеере» нажми строку команды. Chrome откроет chrome://extensions/shortcuts. Найди Rifflune.</li><li>Нажми карандаш рядом с действием и зажми нужное сочетание. Для управления из игр и других программ выбери «Глобально», если доступно.</li><li>Назначь паузу и следующий трек. Сверни Chrome и проверь обе команды. Если одна не работает, попробуй свободное сочетание.</li><li>Нажми шестерёнку в Rifflune. Задай шаг громкости и перемотки для своих клавиш.</li></ol></details>
+<details id="soundGuide"><summary><span aria-hidden="true">03</span>Настрой звук</summary><ol><li>На вкладке «Плеер» наведи курсор на динамик. Прокрути колесо для изменения громкости или нажми для точной настройки.</li><li>Открой эквалайзер кнопкой с ползунками. Включи его на вкладке с музыкой VK. Для начала сдвинь одну полосу на 2 дБ и сравни звучание.</li><li>Для работы под музыку включи «Мягкий звук». Чем ниже частота среза, тем тише высокие частоты. Попробуй 900 Гц.</li><li>Если эффекты не включаются, вернись во вкладку, где играет VK, и открой Rifflune с панели Chrome.</li></ol></details>
+<details id="guide3"><summary><span aria-hidden="true">04</span>Установи модуль Windows</summary><ol><li>Нужен для плеера поверх окон, капсулы, Discord и паузы между браузерами. Для обычного плеера достаточно расширения.</li><li>На Windows x64 скопируй ID этой копии Rifflune. Кнопка ниже копирует 32 буквы. Сохрани их в Блокноте перед закрытием Chrome.</li></ol><code id="rpcChrome"></code>
+<button class="secondary" id="copyExtension">Скопировать ID расширения</button>
+<ol start="3"><li>Закрой браузеры. Открой распакованную папку Rifflune с manifest.json. Запусти Rifflune Setup.cmd обычным двойным щелчком.</li><li>Сравни Chrome ID в окне установки с сохранённым. Если совпадает, нажми Enter. Если отличается, вставь сохранённый ID и нажми Enter.</li><li>Дождись строки «Rifflune Windows installed». Открой Chrome, включи музыку в VK и переходи к проверке ниже.</li></ol></details>
+<details id="guide4"><summary><span aria-hidden="true">05</span>Проверь мини-плеер и капсулу</summary><ol><li>В «Плеере» нажми значок двух окон слева под обложкой. Поверх рабочего стола появится плеер. Потяни за свободное место, чтобы переместить его.</li><li>Стрелка скрывает и возвращает кнопки. Размер меняется в «Оформление → Интерфейс → Мини-плеер».</li><li>Открой «Оформление → Интерфейс → Капсула Windows». Включи «Показывать капсулу» и нажми «Показать пример».</li><li>В «Событиях» выбери нужные уведомления. Для проверки внутри браузера включи «Показывать поверх Chrome» и переключи трек.</li></ol></details>
+<details id="guide5"><summary><span aria-hidden="true">06</span>Подключи Discord</summary><ol><li>После установки модуля запусти приложение Discord на ПК и войди в аккаунт. Оставь его открытым.</li><li>В Rifflune открой Discord → «Создать приложение». На портале нажми New Application, введи Rifflune и подтверди создание.</li><li>В General Information скопируй числовой Application ID. Вставь его в поле Application ID в Rifflune и нажми «Подключить». Токен и пароль не нужны.</li><li>Включи трек. Выбери «Слушает» или «Играет», обложку, таймер и показ на паузе. Попроси друга проверить карточку в твоём профиле.</li></ol></details>
+<details id="guide6"><summary><span aria-hidden="true">07</span>Включи умную паузу YouTube</summary><ol><li>Нажми шестерёнку → «Умная пауза · YouTube». Разреши доступ к YouTube и обнови уже открытые вкладки с видео.</li><li>Запусти трек VK, затем видео YouTube. Музыка должна остановиться. Поставь видео на паузу, чтобы вернуть музыку.</li><li>Для другого браузера нужен модуль Windows. В Edge открой edge://extensions, включи режим разработчика и загрузи папку youtube из архива как распакованное расширение.</li><li>В Firefox открой about:debugging#/runtime/this-firefox и загрузи youtube-firefox/manifest.json как временное дополнение. Повтори после перезапуска Firefox.</li><li>Если музыка не вернулась, останови другие видео. Rifflune возобновляет только трек, который сам поставил на паузу.</li></ol></details>
+<details id="lookGuide"><summary><span aria-hidden="true">08</span>Выбери тему и эффекты</summary><ol><li>В «Оформление → Темы» выбери фон. «Цвет по обложке» меняет палитру, сохраняя эффект темы. Без картинки используется оттенок графита.</li><li>Для движущихся эффектов включи «Анимация фона». Затем открой «Интерфейс → Обложка и свет».</li><li>«Фон в ритме музыки» реагирует на бас. Включай его из вкладки VK. Если звук отключился, открой Rifflune на этой вкладке ещё раз.</li></ol></details>
+<details id="shareGuide"><summary><span aria-hidden="true">09</span>Сохрани свои настройки</summary><ol><li>Открой шестерёнку → «Обмен настройками». Нажми «Экспорт» и вставь ключ в заметки. Повтори перед импортом чужой настройки, чтобы можно было вернуть свою.</li><li>Для восстановления нажми «Импорт», вставь ключ целиком, начиная с RFL1., и нажми «Применить».</li><li>Для переноса на другой ПК назначь клавиши Chrome и подключи модуль Windows заново.</li></ol></details>
+<details id="guide7"><summary><span aria-hidden="true">10</span>Обновление и частые ошибки</summary><ol><li>Обновление. Распакуй новую версию в ту же папку. В chrome://extensions нажми значок перезагрузки Rifflune. Обнови все вкладки VK. Это также помогает при Extension context invalidated.</li><li>«Проверь модуль Windows». Повтори установку из шага 04 с ID текущего расширения под тем же пользователем Windows.</li><li>Discord.ps1 или PSSecurityException. В актуальной распакованной версии запусти Rifflune Setup.cmd. Менять политику PowerShell не требуется.</li><li>WebView2. Установи Microsoft Edge WebView2 Runtime x64. При Build failed закрой браузеры, проверь .NET Framework 4.x и возможность записи в папку.</li><li>Для журнала нажми шестерёнку → «Режим разработчика». Повтори сбой. Проверь журнал перед отправкой. Выключение режима очищает записи.</li></ol></details>
+<details id="rpcDiagnostics"><summary><span aria-hidden="true">11</span>Диагностика Discord</summary><ol><li>«Discord не ответил». Перезапусти приложение Discord на ПК, проверь числовой Application ID и нажми «Переподключить» ниже.</li><li>Если друзья не видят трек, проверь разрешение делиться активностью в Discord. Отключи «Обложка в активности» и попроси друга проверить снова.</li></ol><pre id="attempts"></pre><button id="rpcProbe" class="secondary" hidden>Только текст на 60 секунд</button><button id="retry" class="secondary">Переподключить</button></details>
+</div></section></main>
 <main id="discord" hidden>
 <section>
 <label>Discord Rich Presence<input type="checkbox" role="switch" id="rpcEnabled"></label>
@@ -88,21 +111,8 @@
 <p id="rpcHint" role="status"></p>
 <button id="rpcApply" class="secondary">Применить</button>
 <p>Подстановки — {artist}, {album}, {title}</p></div><label class="line">Обложка в активности<input type="checkbox" role="switch" id="rpcCover"></label><label class="line">Таймер трека<input type="checkbox" role="switch" id="rpcTimer"></label>
-<details id="rpcDiagnostics"><summary>Диагностика подключения</summary><pre id="attempts"></pre><button id="rpcProbe" class="secondary" hidden>Только текст на 60 секунд</button><button id="retry" class="secondary">Переподключить</button></details>
-<details id="setup"><summary>Как подключить</summary>
-<ol id="rpcHelp">
-<li>Закрой браузеры и запусти Rifflune Setup.cmd из папки расширения. Если ID совпадает, нажми Enter. Иначе вставь ID ниже.</li>
-</ol>
-<code id="rpcChrome"></code>
-<button class="secondary" id="copyExtension">Скопировать ID расширения</button>
-<ol start="2">
-<li>Открой настольный Discord. Нажми «Создать приложение», задай имя Rifflune и скопируй Application ID из General Information.</li>
-<li>Вставь числовой Application ID в поле выше, включи Rich Presence и запусти музыку в VK.</li>
-</ol>
-<details id="powershellHelp"><summary>Модуль не запускается?</summary>
-<p>Полностью распакуй ZIP. Нужны Windows x64, .NET Framework 4.x и Microsoft Edge WebView2 Runtime.</p>
-<p>После переноса папки проверь ID в chrome://extensions и повтори установку. Подробности в WINDOWS.md.</p>
-</details></details>
+
+
 </section>
 </main>
 <main id="controls">
@@ -124,6 +134,7 @@
 <label>Эквалайзер<input type="checkbox" role="switch" id="eqActive"></label>
 <div id="presets"></div>
 <div id="bands"></div>
+<label id="softRow">Мягкий звук<input type="checkbox" role="switch" id="softToggle"></label>
 <div id="activeFilter">
 <label for="cutoff" id="cutoffLabel">Частота среза</label>
 <input id="cutoff" type="range" min="200" max="6000" step="50" value="800">
@@ -174,7 +185,7 @@
 <div class="groupBody">
 <label class="line">Живая обложка<input type="checkbox" role="switch" id="animatedCover"></label>
 <label class="line">Блик под курсором<input type="checkbox" role="switch" id="artGlint"></label>
-<label class="line">Жидкий фон обложки<input type="checkbox" role="switch" id="liquidArt"></label>
+
 <label class="line">Подсветка от обложки<input type="checkbox" role="switch" id="dynamicLight"></label>
 <label class="line">Плавная смена цвета<input type="checkbox" role="switch" id="colorFade"></label>
 <label class="line">Фон в ритме музыки<input type="checkbox" role="switch" id="audioReactive"></label>
@@ -202,9 +213,10 @@
 <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h8M7 3v8M13 17h8M4 20 20 4"/></svg>Добавление и удаление<input type="checkbox" id="islandLibrary"></label>
 <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Мягкий звук<input type="checkbox" id="islandFocus"></label>
 </div></details>
+<label class="line">Показывать поверх Chrome<input type="checkbox" role="switch" id="islandBrowser"></label>
 <label class="line">Внизу экрана<input type="checkbox" role="switch" id="islandBottom"></label><div class="sliders" id="islandSliders"></div><button id="islandTest" class="secondary">Показать пример</button></div></details><p id="islandError" hidden></p></div></div>
 </section>
 </main>
 </div>
-<script src="context.js"></script><script src="lang.js"></script><script src="../core/common.js"></script><script src="glass.js"></script><script src="effects.js"></script><script src="motion.js"></script><script src="inputs.js"></script><script src="sound.js"></script><script src="player.js"></script><script src="card.js"></script><script src="studio.js"></script><script src="popup.js"></script>
+<script src="context.js"></script><script src="lang.js"></script><script src="../core/common.js"></script><script src="glass.js"></script><script src="effects.js"></script><script src="motion.js"></script><script src="inputs.js"></script><script src="sound.js"></script><script src="player.js"></script><script src="card.js"></script><script src="studio.js"></script><script src="../core/profiles.js"></script><script src="sharing.js"></script><script src="popup.js"></script>
 </body></html>

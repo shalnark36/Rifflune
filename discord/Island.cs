@@ -64,7 +64,7 @@ static class Island {
             var point=view.PointFromScreen(new Point(cursor.x,cursor.y));
             if(pin){
                 // WebView2 can miss MouseLeave when Windows takes the mouse during a drag.
-                double w=view.ActualWidth,h=view.ActualHeight;
+                double w=win.ActualWidth,h=win.ActualHeight;
                 double r=Math.Min(h/2,Num(state,"radius",30)*w/394);
                 double ax=Math.Max(0,Math.Abs(point.X-w/2)-w/2+r);
                 double ay=Math.Max(0,Math.Abs(point.Y-h/2)-h/2+r);
@@ -109,7 +109,7 @@ static class Island {
             };
             view=new WebView2CompositionControl{DefaultBackgroundColor=System.Drawing.Color.Transparent,
                 RenderTransform=scale,RenderTransformOrigin=new Point(.5,.5),Focusable=false,AllowDrop=false};
-            // Keep the WebView composition surface alive across drawer
+            // Keep the WebView input surface within the visible window across drawer
             // transitions. Only the clipped, hit-testable window changes size.
             if(pin){
                 var host=new System.Windows.Controls.Grid{ClipToBounds=true};
@@ -183,7 +183,7 @@ static class Island {
             if(command=="compact"){send(new {command="compact",active=Flag(m,"active")});return;}
             if(command=="drag"){Drag();return;}
             if(command=="close"){Hide();send(new {status="closed"});return;}
-            if(command=="prev_track"||command=="next_track"||command=="play_pause"||command=="add_track"||command=="seek"||command=="volume"||command=="eq-toggle"||command=="cutoff"||command=="eq-bands")send(m);
+            if(command=="prev_track"||command=="next_track"||command=="play_pause"||command=="add_track"||command=="seek"||command=="volume"||command=="focus-toggle"||command=="eq-toggle"||command=="cutoff"||command=="eq-bands")send(m);
         }
         public void Post(object message){if(ready)view.CoreWebView2.PostWebMessageAsJson(json.Serialize(message));}
         public void Meter(Msg m){
@@ -197,7 +197,7 @@ static class Island {
                 if(Flag(m,"hideButtons") && heldFold==0)drawer=0;
                 double width=Math.Round(394*z),height=Math.Round((Flag(m,"hideButtons")?140:188+drawer)*z);
                 if(heldFold!=0)height=Math.Max(height,win.Height);
-                double backing=Math.Round(548*z);
+                double backing=height;
                 if(view.Height!=backing)view.Height=backing;
                 if(win.Width!=width||win.Height!=height){
                     var area=SystemParameters.WorkArea;

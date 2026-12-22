@@ -82,9 +82,8 @@ p{font-size:13px;margin:13px 0 1px;line-height:1.5}
 header h1{white-space:nowrap}
 @media(max-width:362px){header{gap:6px}header h1{font-size:20px}header #logo{width:32px;height:32px}}
 @media(max-width:319px){header #logo{display:none}header h1{font-size:17px}}
-#languageButton,#settingsButton,#devButton{background:#ffffff14;border-radius:50%;width:32px;height:32px}
+#languageButton,#settingsButton,#helpButton{background:#ffffff14;border-radius:50%;width:32px;height:32px}
 #close{margin-left:0}
-#devButton[aria-pressed=true],#devButton.enabled{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 #journal{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;max-height:215px;overflow:auto;line-height:1.55;font:12px/1.55 Consolas,monospace;color:#e3f7ff;background:#03102199;border-radius:12px;padding:12px}
 #probe{width:100%;margin-top:14px}
 #themes button{height:44px}
@@ -98,7 +97,7 @@ header h1{white-space:nowrap}
 nav{position:relative;isolation:isolate}
 nav::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 17px)/4);border-radius:20px;pointer-events:none;z-index:-1;background:linear-gradient(165deg,#ffffff25,#ffffff04),color-mix(in srgb,var(--a) 22%,transparent);box-shadow:inset 0 0 0 1px #ffffff33,0 2px 7px #0002}
 nav[data-page=design]::before{transform:translateX(calc(100% + 3px))}
-nav[data-page=diagnostics]::before{opacity:0}
+nav[data-page=help]::before{opacity:0}
 .ui-motion nav::before{transition:transform 270ms cubic-bezier(.2,.85,.25,1),opacity 140ms ease}
 .ui-motion nav button{transition:color 160ms ease}
 #glass:not(.ui-motion) input[role=switch]::before{transition:none}
@@ -123,29 +122,28 @@ section,#commands{border-radius:22px;overflow:hidden}
 #glass[data-fx="Снег"] #flakes{opacity:.69;z-index:-1}
 
 /* Неподвижная зона нажатия, наклоняется только поверхность кнопки. */
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer){
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer){
   position:relative;isolation:isolate;background:transparent;box-shadow:none;
   transform:none;--rx:0deg;--ry:0deg;--px:50%;--py:50%;--depth:0px;
 }
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer)::before{
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer)::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:radial-gradient(circle at var(--px) var(--py),#ffffff16,transparent 70%),#ffffff14;
   box-shadow:inset 0 0 0 1px #ffffff10,0 2px 6px #0001;
 }
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer)::before,
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer) svg{
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer)::before,
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer) svg{
   pointer-events:none;transform:perspective(85px) translateZ(var(--depth)) rotateX(var(--rx)) rotateY(var(--ry));
   transition:transform .32s cubic-bezier(.18,1.52,.38,1),box-shadow .22s;
 }
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer):hover{--depth:-2px;filter:none}
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer):hover::before{
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer):hover{--depth:-2px;filter:none}
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer):hover::before{
   background:radial-gradient(circle at var(--px) var(--py),#020a1c47,transparent 66%),#ffffff29;
   box-shadow:inset 0 0 0 1px #ffffff38,inset 0 2px 5px #0002,0 1px 5px #0003;
 }
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer):hover::before,
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer):hover svg{transition:transform 85ms ease-out}
-.ui-motion :is(#languageButton,#devButton,#close,#settingsButton,#transport button,#foldPlayer):active{--depth:-9px}
-.ui-motion header #devButton:is(.enabled,[aria-pressed=true])::before{box-shadow:inset 0 0 0 1px var(--ink)}
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer):hover::before,
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer):hover svg{transition:transform 85ms ease-out}
+.ui-motion :is(#languageButton,#helpButton,#close,#settingsButton,#transport button,#foldPlayer):active{--depth:-9px}
 #glass[data-fx="Поток"].motion:not(.photo) #light{opacity:.94}
 
 nav[data-page=discord]::before{transform:translateX(calc(200% + 6px))}
@@ -164,3 +162,48 @@ nav[data-page=discord]::before{transform:translateX(calc(200% + 6px))}
 #glass.ui-motion #languageButton::before{z-index:-1}
 :lang(en) .statusline{gap:3px}
 html[lang=en] #rpcFields #rpcPick{font-size:12px}
+
+#guideList{max-height:min(440px,calc(var(--panel-limit,760px) - 232px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px;overflow-anchor:none}
+#guideList details{margin:0;border-top:1px solid var(--edge)}
+#guideList summary{display:flex;align-items:center;gap:10px;padding:13px 3px;cursor:pointer;font-size:13px;font-weight:650;list-style:none}
+#guideList summary span{color:var(--ink);font-size:11px;letter-spacing:.04em}
+#glass #guideList details>summary::before{display:none}
+#guideList summary::after{content:'';margin-left:auto;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:5px}
+.ui-motion #guideList summary::after{transition:transform 220ms ease}
+#guideList details[open]:not([data-closing]) summary::after{transform:rotate(45deg)}
+#guideList ol{margin:0 5px 15px 26px;padding:0;user-select:text;line-height:1.55;font-size:12.5px;overflow-wrap:anywhere}
+#guideList li{margin:0 0 9px;padding-left:4px}
+#guideList li::marker{color:var(--ink);font-weight:700}
+#help h3{margin:0 0 12px}
+#devSection #journal{max-height:clamp(72px,calc(var(--panel-limit,760px) - 650px),165px)}
+
+#settingsList{max-height:max(170px,calc(var(--panel-limit,760px) - 202px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1px 5px 5px;overflow-anchor:none}
+#devSection{border-top:1px solid var(--edge);margin-top:13px;padding-top:13px}
+#devSection #journal{max-height:160px}
+#guideList{max-height:clamp(140px,calc(var(--panel-limit,760px) - 232px),440px)}
+
+#sharePrefs{border-top:1px solid var(--edge);margin-top:13px;padding-top:13px}
+#sharePrefs .actions{display:flex;gap:8px}
+#sharePrefs .actions button{flex:1;min-height:36px;margin:0}
+#sharePrefs .actions svg{width:16px;height:16px;color:var(--ink)}
+#sharePrefs button[aria-expanded=true]{background:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink)}
+#shareKey{display:block;box-sizing:border-box;width:100%;margin:12px 0 6px;resize:none;background:#0003;color:inherit;user-select:text;word-break:break-all;border:1px solid var(--edge);border-radius:12px;padding:9px;font:12px/1.45 Consolas,monospace;scrollbar-width:thin}
+#shareStatus{font-size:12px;line-height:1.45;color:var(--ink)}
+#shareAction{width:100%;margin-top:8px;min-height:34px}
+#shareAction:disabled{opacity:.5}
+#shareBox{scroll-margin:10px}
+
+#guideList{scrollbar-gutter:stable;scroll-behavior:auto}
+#guideList details{overflow:clip;display:flow-root}
+#glass.ui-motion #guideList summary::after{transition:transform 300ms cubic-bezier(.22,.74,.24,1)}
+#glass.ui-motion #guideList details> :not(summary){transition:opacity 190ms ease,transform 260ms ease}
+#guideList details[data-closing]> :not(summary){opacity:0;transform:translateY(-5px)}
+@starting-style{
+  #glass.ui-motion #guideList details[open]:not([data-closing])> :not(summary){opacity:0;transform:translateY(-5px)}
+}
+
+#guideList{max-height:clamp(128px,calc(var(--panel-limit,760px) - 232px),440px)}
+#guideList summary{gap:9px}
+#guideList summary::after{flex:none}
+#guideList li{line-height:1.52;margin-bottom:11px}
+#guideList #rpcChrome{font:12px monospace;letter-spacing:0;overflow-wrap:anywhere}

@@ -70,10 +70,69 @@ globalThis.PulseInputs=(()=>{
     window.addEventListener('blur',()=>edit?.finish(true));
     window.addEventListener('resize',()=>edit?.finish(true));
     document.addEventListener('scroll',()=>edit?.finish(true),true);
+    const guide=$('guideList');
+    if(guide&&!native){
+      const rows=[...guide.querySelectorAll(':scope > details')];
+      let selected=rows.find(row=>row.open),frame,follow=false;
+      function settle(){
+        cancelAnimationFrame(frame);
+        for(const row of rows){
+          row.open=row===selected;
+          row.removeAttribute('data-closing');
+          row.style.removeProperty('height');
+        }
+      }
+      settle();
+      $('uiMotion').addEventListener('change',()=>{if(!$('uiMotion').checked)settle()});
+      for(const name of ['wheel','touchstart','pointerdown'])
+        guide.addEventListener(name,()=>{follow=false},{passive:true});
+      for(const row of rows)row.querySelector('summary').addEventListener('click',e=>{
+        if(e.target.closest('button,a,input'))return;
+        e.preventDefault();
+        cancelAnimationFrame(frame);
+        selected=selected===row?null:row;
+        if(!$('uiMotion').checked){settle();return}
+        // Retarget from the current pixels, even halfway through another switch.
+        const scroll=guide.scrollTop;
+        const active=rows.filter(r=>r.open||r===selected);
+        const sizes=active.map(r=>({r,from:r.getBoundingClientRect().height}));
+        for(const r of active){
+          r.style.removeProperty('height');
+          r.toggleAttribute('data-closing',r!==selected);
+          r.open=true;
+        }
+        let target=row.getBoundingClientRect().top-guide.getBoundingClientRect().top+scroll;
+        for(const item of sizes){
+          const r=item.r,box=r.getBoundingClientRect();
+          item.to=r===selected?box.height:r.querySelector('summary').getBoundingClientRect().bottom-box.top;
+          if(rows.indexOf(r)<rows.indexOf(row))target-=box.height-item.to;
+        }
+        const viewport=parseFloat(getComputedStyle(guide).maxHeight)||guide.clientHeight;
+        const reveal=Math.min(viewport,sizes.find(t=>t.r===row).to);
+        const end=Math.max(0,Math.min(target,Math.max(scroll,target+reveal-viewport)));
+        const duration=335/(Number(panel.dataset.speed)||1);
+        let start;
+        follow=true;
+        function draw(k){
+          for(const {r,from,to} of sizes)r.style.height=(from+(to-from)*k)+'px';
+          if(follow)guide.scrollTop=scroll+(end-scroll)*k;
+        }
+        function tick(time){
+          start??=time;
+          const t=Math.min(1,(time-start)/duration);
+          draw(1-(1-t)**3*(1+2*t));
+          if(t<1)frame=requestAnimationFrame(tick);
+          else settle();
+        }
+        draw(0);
+        frame=requestAnimationFrame(tick);
+      });
+    }
     if(!native)for(const d of document.querySelectorAll('details:not(.group,#islandEvents)')){
       const summary=d.querySelector(':scope > summary');
       if(!summary)continue;
       let transition,goal;
+      if(d.parentElement===guide)continue;
       $('uiMotion')?.addEventListener('change',()=>{
         if(transition&&!$('uiMotion').checked)transition.finish();
       });

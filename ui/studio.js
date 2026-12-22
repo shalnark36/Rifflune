@@ -1,10 +1,9 @@
 globalThis.PulseStudio=async($,glass,apply)=>{
-  const settings=await PulseContext.local.get({liquidArt:false,dynamicLight:false,colorFade:true,glassDepth:100,refraction:100,reflection:100,
+  const settings=await PulseContext.local.get({audioReactive:null,islandBrowser:false,dynamicLight:false,colorFade:true,glassDepth:100,refraction:100,reflection:100,
     logoShape:'soft',logoBars:'auto',barColor:'#ffffff',logoBeat:'wave',iconMotion:true,floatSize:100,islandDuration:3,islandSize:100,islandBars:8,islandSeek:true,islandTrack:true,islandLibrary:true,islandFocus:true,artGlint:true,islandPause:true,islandVolume:true,islandBottom:false,backgroundSpeed:null,speed:100,radius:30,strength:14,transparency:8,eco:false,animatedCover:true,islandEnabled:true,statsEnabled:true,rpcListening:true,rpcCover:true,rpcTimer:true,rpcPause:false,rpcText:'',rpcTitle:'',rpcImage:'',rpcCustom:null});
   settings.backgroundSpeed??=100;
   if(settings.radius<16){settings.radius=30;PulseContext.local.set({radius:30})}
   const session=await PulseContext.session.get(['reactiveTab','nowTrack','islandError','rpcHistory','statsError','rpcStatus','rpcProbe']);
-  $('setup').open=!$('rpcId').value||$('rpcStatus').dataset.state==='missing';
   const root=document.documentElement;
   const eventKeys=Array.from($('islandEvents').querySelectorAll('input'),input=>input.id);
   function paint(){
@@ -27,12 +26,12 @@ globalThis.PulseStudio=async($,glass,apply)=>{
     $('themeSliders').hidden=!$('motion').checked;
     $('motionSliders').hidden=!$('uiMotion').checked;
     $('islandSliders').hidden=!settings.islandEnabled;
-    $('islandEvents').hidden=$('islandBottom').parentElement.hidden=$('islandTest').hidden=!settings.islandEnabled;
+    $('islandEvents').hidden=$('islandBrowser').parentElement.hidden=$('islandBottom').parentElement.hidden=$('islandTest').hidden=!settings.islandEnabled;
     $('eventCount').textContent=eventKeys.filter(key=>settings[key]).length+' / '+eventKeys.length;
     $('speed').disabled=$('iconMotion').disabled=$('animatedCover').disabled=$('artGlint').disabled=!$('uiMotion').checked;
     for(const id of ['glassDepth','refraction','reflection'])$(id).parentElement.hidden=!$('windowFrame').checked;
     $('barColor').parentElement.hidden=settings.logoBars!=='custom';
-    $('motionHint').hidden=$('motion').checked||!(settings.liquidArt||$('audioReactive').checked);
+    $('motionHint').hidden=$('motion').checked||!($('audioReactive').checked);
     $('colorFade').disabled=!$('uiMotion').checked;
     apply(settings);
   }
@@ -51,7 +50,7 @@ globalThis.PulseStudio=async($,glass,apply)=>{
     PulseLang.label(caption,name);
     label.append(caption,input,out);$(dest).append(label);
   }
-  for(const key of ['artGlint','liquidArt','dynamicLight','colorFade','iconMotion',...eventKeys,'islandBottom','animatedCover','eco','statsEnabled','islandEnabled','rpcTimer','rpcCover','rpcPause']){
+  for(const key of ['artGlint','dynamicLight','colorFade','iconMotion',...eventKeys,'islandBrowser','islandBottom','animatedCover','eco','statsEnabled','islandEnabled','rpcTimer','rpcCover','rpcPause']){
     const el=$(key);
     el.checked=settings[key];
     el.onchange=()=>{settings[key]=el.checked;paint();PulseContext.local.set({[key]:el.checked})};
@@ -64,10 +63,12 @@ globalThis.PulseStudio=async($,glass,apply)=>{
     el.onchange=()=>{el.oninput();PulseContext.local.set({[key]:el.value})};
   }
   const reactive=$('audioReactive'),hintMeter=$('meterHint');
-  reactive.checked=Number.isInteger(session.reactiveTab);
+  let linked=Number.isInteger(session.reactiveTab);
+  reactive.checked=settings.audioReactive??linked;
+  if(linked&&settings.audioReactive===null)PulseContext.local.set({audioReactive:true});
   let stream;
   function listen(){
-    $('motionHint').hidden=$('motion').checked||!(settings.liquidArt||reactive.checked);
+    $('motionHint').hidden=$('motion').checked||!(reactive.checked);
     if(!reactive.checked){stream?.disconnect();stream=null;PulseMotion.beat(0,0);return}
     if(!stream)stream=PulseContext.sync(()=>chrome.runtime.connect?.({name:'visual-meter'}));
   }
@@ -75,25 +76,38 @@ globalThis.PulseStudio=async($,glass,apply)=>{
     if(reactive.checked&&m.type==='visual-beat'&&s.url===chrome.runtime.getURL('core/focus.html'))
       PulseMotion.beat(m.bass,m.hit);
   }));
-  PulseContext.watch((c,area)=>{
-    if(area!=='session'||!c.reactiveTab)return;
-    reactive.checked=Number.isInteger(c.reactiveTab.newValue);
+  let request=0;
+  function refreshBeat(){
     listen();
-  });
-  listen();
-  reactive.onchange=async()=>{
-    hintMeter.hidden=true;
+    hintMeter.hidden=!reactive.checked||linked||!$('motion').checked;
+    if(!hintMeter.hidden)PulseLang.label(hintMeter,'Нет звука вкладки. Открой VK с музыкой и снова нажми значок Rifflune.');
+  }
+  async function connectBeat(restore){
+    const token=++request;
     const active=reactive.checked;
-    reactive.disabled=true;
-    const ok=await PulseContext.message({type:'reactive',active});
-    reactive.disabled=false;
-    reactive.checked=ok?active:!active;
     listen();
-    if(!ok){
-      PulseLang.label(hintMeter,'Открой вкладку VK с музыкой и включи эффект ещё раз.');
-      hintMeter.hidden=false;
+    const ok=await PulseContext.message({type:'reactive',active,restore});
+    if(token!==request)return;
+    linked=ok&&active;
+    refreshBeat();
+  }
+  PulseContext.watch((c,area)=>{
+    if(area==='session'&&c.reactiveTab){
+      linked=Number.isInteger(c.reactiveTab.newValue);
+      refreshBeat();
     }
-  };
+    if(area==='local'&&c.audioReactive){
+      reactive.checked=!!c.audioReactive.newValue;
+      refreshBeat();
+    }
+    if(area==='local'&&(c.theme||c.motion||c.themeMotion)){
+      refreshBeat();
+      if(reactive.checked&&!linked&&$('motion').checked)connectBeat(true);
+    }
+  });
+  reactive.onchange=()=>connectBeat(false);
+  if(reactive.checked&&!linked&&$('motion').checked)connectBeat(true);
+  else refreshBeat();
   document.addEventListener('visibilitychange',()=>glass.classList.toggle('eco',settings.eco&&document.hidden));
   paint();
   const styles=$('styles'),view=$('styleViews'),pages=[$('swatches'),$('tuning')];

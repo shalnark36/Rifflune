@@ -1,4 +1,4 @@
-importScripts('common.js','remote.js','listening.js','presence.js','smart.js');
+importScripts('common.js','profiles.js','remote.js','listening.js','presence.js','smart.js');
 
 // Один цикл обновления на все вкладки. Изображения кадров кэшируются по цвету темы.
 const musicTabs=new Map();
@@ -172,7 +172,18 @@ async function resumeIcons(){
 }
 resumeIcons().catch(console.warn);
 presence.configure().catch(console.warn);
-chrome.runtime.onInstalled.addListener(()=>{recolor();chrome.action.setBadgeText({text:''});chrome.action.setTitle({title:'Rifflune'})});
+// Seed only a new installation. Never overwrite an existing profile on reload.
+chrome.runtime.onInstalled.addListener(async ({reason})=>{
+  if(reason==='install'){
+    const defaults={...RiffProfiles.defaults};
+    // Keep the OS reduced motion preference until the user chooses a setting.
+    delete defaults.uiMotion;
+    if(!await chrome.permissions.contains(RiffProfiles.youtube))delete defaults.smartPause;
+    const existing=await chrome.storage.local.get(Object.keys(defaults));
+    for(const key of Object.keys(existing))delete defaults[key];
+    await chrome.storage.local.set(defaults);
+  }
+  recolor();chrome.action.setBadgeText({text:''});chrome.action.setTitle({title:'Rifflune'})});
 chrome.runtime.onStartup.addListener(recolor);
 chrome.storage.onChanged.addListener((changes,area)=>{
   if(area==='local' && (changes.theme||changes.autoColor||changes.custom||changes.logoBeat||changes.logoBars||changes.barColor||changes.logoShape||changes.themeColors))recolor();

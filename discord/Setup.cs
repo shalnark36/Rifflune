@@ -135,7 +135,7 @@ static class Setup {
             RegisterPath("Mozilla",Youtube,"youtube-firefox.json");
             bool check=args.Length==1&&args[0]=="--check";
             string id=ExtensionId();
-            Console.WriteLine("Rifflune 4.5.4 | Windows x64 | Chrome ID: "+id);
+            Console.WriteLine("Rifflune 4.7.4 | Windows x64 | Chrome ID: "+id);
             if(!check){
                 Console.WriteLine("Close browsers. Install for current user: player, notifications, Discord and YouTube.");
                 Console.Write("Enter = install with detected ID, or paste Chrome ID, remove = uninstall, q = cancel: ");

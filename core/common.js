@@ -27,7 +27,7 @@ globalThis.Pulse = (() => {
     return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
   }
   function colors(name,custom,themeColors={},adaptive=false){
-    if(adaptive&&hasCover())return palettes["По обложке"];
+    if(adaptive)return hasCover()?palettes["По обложке"]:["#cdcdcd","#161616","#393939"];
     const key=old[name]||name;
     const base=palettes[key]||palettes['Лагуна'];
     const accent=name==='Своя'?custom:(themeColors[key]??(key==='Поток'?themeColors['Лёд']:undefined));

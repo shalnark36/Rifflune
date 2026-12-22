@@ -4,36 +4,9 @@ visuals(opts){
   PulseGlass.optics(opts.glassDepth,opts.reflectionPower??opts.reflection,opts.refraction);
   panel.classList.toggle('art-glint',opts.artGlint!==false);
   panel.classList.toggle('cut-color',opts.colorFade===false);
-  panel.classList.toggle('liquid',!!opts.liquidArt);
   const hue=opts.artAccent??(Pulse.hasCover?.()?Pulse.palettes['По обложке'][0]:null);
   panel.classList.toggle('cast-light',!!opts.dynamicLight&&!!hue);
   panel.style.setProperty('--art-lamp',hue||'transparent');
-  PulseMotion.backdrop();
-},
-backdrop(){
-  const panel=document.getElementById('glass'),scene=document.getElementById('scene');
-  const cover=document.getElementById('cover');
-  const src=panel.classList.contains('liquid')&&!cover.hidden?cover.getAttribute('src'):'';
-  const old=scene.querySelector('.liquidLayer:not(.out)');
-  if((old?.artSource||'')===(src||''))return;
-  const animate=panel.classList.contains('ui-motion')&&!panel.classList.contains('cut-color');
-  const duration=560/(Number(panel.dataset.speed)||1);
-  scene.querySelector('.liquidLayer.out')?.remove();
-  if(old){
-    old.classList.add('out');
-    if(animate)old.animate([{opacity:1},{opacity:0}],{duration,fill:'forwards'}).onfinish=()=>old.remove();
-    else old.remove();
-  }
-  if(!src)return;
-  const layer=document.createElement('div');
-  layer.className='liquidLayer';layer.artSource=src;
-  for(let i=0;i<2;i++){
-    const image=document.createElement('img');
-    image.alt='';image.referrerPolicy='no-referrer';image.src=src;
-    layer.append(image);
-  }
-  scene.append(layer);
-  if(animate)layer.animate([{opacity:0},{opacity:1}],{duration});
 },
 beat(bass,hit){
   const scene=document.getElementById('scene');
@@ -46,15 +19,18 @@ beat(bass,hit){
 },
 slide(outgoing,incoming,direction,speed){
   // Only composite the two content layers. The host resizes once per switch.
-  const enter=incoming.animate([
+  // The player's blur panes share its grid. Fading the grid itself creates
+  // a backdrop root that prevents the panes from sampling the scene.
+  const layers=incoming.id==='controls'?[...incoming.children].filter(el=>!el.classList.contains('pane')):[incoming];
+  const enters=layers.map(layer=>layer.animate([
     {opacity:0,transform:'translate3d('+direction*19+'px,0,0)'},
     {opacity:1,transform:'translate3d(0,0,0)'}
-  ],{duration:245/speed,delay:36/speed,easing:'cubic-bezier(.16,.76,.22,1)',fill:'backwards'});
+  ],{duration:245/speed,delay:36/speed,easing:'cubic-bezier(.16,.76,.22,1)',fill:'backwards'}));
   const leave=outgoing.animate([
     {opacity:1,transform:'translate3d(0,0,0)'},
     {opacity:0,transform:'translate3d('+direction*-13+'px,0,0)'}
   ],{duration:115/speed,easing:'ease-out',fill:'forwards'});
-  return [enter,leave];
+  return [...enters,leave];
 },
 buttons(enabled,ui){
   const root=document.documentElement;
@@ -103,7 +79,6 @@ artwork($){
     if(old){old.removeAttribute('id');old.className='pastArt';art.append(old)}
     if(src){cover.src=src;cover.hidden=false}else{cover.hidden=true;cover.removeAttribute('src')}
     note.classList.toggle('covered',!!src);
-    PulseMotion.backdrop();
     if(!panel.classList.contains('ui-motion')){old?.remove();return}
     const opts={duration:(src?320:150)/(Number(panel.dataset.speed)||1),easing:'cubic-bezier(.2,.72,.28,1)'};
     if(old){

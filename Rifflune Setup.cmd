@@ -20,7 +20,7 @@ if errorlevel 1 goto failed
 popd
 exit /b 0
 :failed
-echo Setup failed. See WINDOWS.md
+echo Setup failed. Open Rifflune Help - Windows module
 popd
 if /i not "%~1"=="--check" pause
 exit /b 1

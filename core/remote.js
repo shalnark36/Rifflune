@@ -1,8 +1,8 @@
 // Управление из панели и двух окон Windows. События сайта не принимаются.
 const windowsPlayer=(()=>{
   let port,lastSong='',lastPaused=false,track,signature='',hide,ready=false;
-  let eqOn=false,eqError=false;
-  const settings={islandSeek:true,islandTrack:true,islandLibrary:true,islandFocus:true,artGlint:true,liquidArt:false,dynamicLight:false,colorFade:true,glassDepth:100,reflection:100,refraction:100,cutoff:800,hideButtons:false,autoColor:false,islandVolume:true,photoTint:35,volumeStep:5,eqBands:[0,0,0,0,0,0,0,0],language:"ru",floatSize:100,iconMotion:true,islandEnabled:true,islandDuration:3,islandBottom:false,glassBlur:true,strength:14,animatedCover:true,islandPause:true,
+  let focusOn=false,eqOn=false,eqError=false;
+  const settings={islandBrowser:false,islandSeek:true,islandTrack:true,islandLibrary:true,islandFocus:true,artGlint:true,dynamicLight:false,colorFade:true,glassDepth:100,reflection:100,refraction:100,cutoff:800,hideButtons:false,autoColor:false,islandVolume:true,photoTint:35,volumeStep:5,eqBands:[0,0,0,0,0,0,0,0],language:"ru",floatSize:100,iconMotion:true,islandEnabled:true,islandDuration:3,islandBottom:false,glassBlur:true,strength:14,animatedCover:true,islandPause:true,
     islandSize:100,islandBars:8,motion:true,themeMotion:{},backgroundSpeed:100,eco:false,theme:'Лагуна',themeColors:{},speed:100,radius:30,windowFrame:true,uiMotion:true,transparency:8};
   let floating=false,noticeUntil=0,artKey='',artPromise;
   async function artwork(urls){
@@ -121,9 +121,10 @@ const windowsPlayer=(()=>{
     floating=value;
     chrome.storage.session.set({floating:value});
     syncFilter();
-    if(value)show(true);
+    if(value){show(true);resumeBeat().catch(()=>{})}
     else if(port)port.postMessage({closeFloat:true});
   }
+  const blocked=()=>foreground&&!settings.islandBrowser;
   let foreground=true,minimized=false,previewing=false,rev=0;
   async function refreshWindow(){
     const token=++rev;
@@ -133,13 +134,13 @@ const windowsPlayer=(()=>{
       foreground=wins.some(w=>w.focused&&w.state!=='minimized');
       const was=minimized;
       minimized=tab?wins.some(w=>w.id===tab.windowId&&w.state==='minimized'):wins.length>0&&wins.every(w=>w.state==='minimized');
-      if(foreground&&!previewing&&noticeUntil>Date.now()){port?.postMessage({hideIsland:true});noticeUntil=0}
+      if(blocked()&&!previewing&&noticeUntil>Date.now()){port?.postMessage({hideIsland:true});noticeUntil=0}
       if(was!==minimized&&port&&noticeUntil>Date.now())port.postMessage({rate:true,fps:settings.eco&&minimized?12:60});
     }catch{foreground=true}
   }
   async function notify(song,paused,event){
     await refreshWindow();
-    if(foreground||!settings.islandEnabled||!settings[event]||lastSong!==song||lastPaused!==paused)return;
+    if(blocked()||!settings.islandEnabled||!settings[event]||lastSong!==song||lastPaused!==paused)return;
     if(event==='islandPause'){
       feedback={kind:paused?'pause':'play',key:track.key,id:++feedbackId};
       show(false,false,null,true);
@@ -152,7 +153,7 @@ const windowsPlayer=(()=>{
     if(!ready||!allowed(kind))return;
     const id=++requestId;
     await refreshWindow();
-    if(id!==requestId||foreground||!allowed(kind))return;
+    if(id!==requestId||blocked()||!allowed(kind))return;
     if(key&&key!==track?.key||kind==='seek'&&extra?.tab!==track?.tab)return;
     feedback={kind,key,id:++feedbackId,hz:settings.cutoff,...extra};
     show(false,false,null,true);
@@ -195,12 +196,12 @@ const windowsPlayer=(()=>{
     levelTimer=setTimeout(async()=>{
       levelTimer=null;
       await refreshWindow();
-      if(revision===volumeRevision&&track?.tab===t.tab&&track?.key===t.key&&Number.isInteger(track.volume)&&track.paused===t.paused&&settings.islandEnabled&&settings.islandVolume&&!foreground)
+      if(revision===volumeRevision&&track?.tab===t.tab&&track?.key===t.key&&Number.isInteger(track.volume)&&track.paused===t.paused&&settings.islandEnabled&&settings.islandVolume&&!blocked())
         show(false,false,track.volume);
     },65);
   }
   function show(pin=false,preview=false,level=null,retain=false){
-    if(!pin&&!preview&&foreground)return;
+    if(!pin&&!preview&&blocked())return;
     if(!pin&&!retain)feedback=null;
     if(!pin&&feedback&&!isFocus(feedback.kind)&&feedback.key!==track?.key)feedback=null;
     if(!pin){previewing=preview;noticeLevel=level}
@@ -211,10 +212,10 @@ const windowsPlayer=(()=>{
     const payload={feedback:pin?null:feedback,islandBars:settings.islandBars,
       cutoff:settings.cutoff,artGlint:settings.artGlint,
       glassDepth:settings.glassDepth,reflectionPower:settings.reflection,refraction:settings.refraction,
-      liquidArt:settings.liquidArt,colorFade:settings.colorFade,dynamicLight:settings.dynamicLight,
+      colorFade:settings.colorFade,dynamicLight:settings.dynamicLight,
       artAccent:settings.dynamicLight&&Pulse.hasCover?.()?Pulse.palettes[adaptive][0]:null,
-      hideButtons:pin&&settings.hideButtons,photoTint:settings.photoTint,volumeStep:settings.volumeStep,eqOn,eqError,eqBands:settings.eqBands,language:settings.language,empty:!track,island:true,pin,preview,key:t.key,volume:t.volume,added:t.added,theme:name,background:settings.themeMotion[name]??settings.motion,
-      custom:(settings.autoColor||settings.theme===adaptive)&&Pulse.hasCover()||!!settings.themeColors[name],blur:settings.glassBlur,strength:settings.strength,tilt:settings.animatedCover,
+      hideButtons:pin&&settings.hideButtons,photoTint:settings.photoTint,volumeStep:settings.volumeStep,focusOn,eqOn,eqError,eqBands:settings.eqBands,language:settings.language,empty:!track,island:true,pin,preview,key:t.key,volume:t.volume,added:t.added,theme:name,background:settings.themeMotion[name]??settings.motion,
+      custom:(settings.autoColor||settings.theme===adaptive)||!!settings.themeColors[name],blur:settings.glassBlur,strength:settings.strength,tilt:settings.animatedCover,
       fps:!pin&&settings.eco&&minimized?12:60,backgroundSpeed:settings.backgroundSpeed??100,title:t.title,artist:t.artist||'VK Музыка',color,b,c,
       cover:t.cover||'',frame:settings.windowFrame!==false,motion:!!settings.uiMotion,
       paused:!!t.paused&&!preview,start:t.start||0,duration:t.duration||0,position:t.position||0,
@@ -244,6 +245,7 @@ const windowsPlayer=(()=>{
             chrome.storage.local.set({hideButtons:m.active}).catch(()=>show(true));
             return;
           }
+          if(m.command==='focus-toggle'){focusShortcut(null,m.active).then(()=>show(true));return}
           if(m.command==='volume')localVolume(m.position);
           remoteCommand(m);
         }
@@ -298,12 +300,13 @@ const windowsPlayer=(()=>{
     if(floating&&JSON.stringify(t)!==signature)show(true);
     signature=JSON.stringify(t);
   }
-  const initialized=Promise.all([chrome.storage.local.get(settings),chrome.storage.session.get(['floating','eqTab','eqError'])]).then(([prefs,s])=>{
-    Object.assign(settings,prefs);ready=true;eqOn=Number.isInteger(s.eqTab);eqError=!!s.eqError;floating=!!s.floating;update(track);
+  const initialized=Promise.all([chrome.storage.local.get(settings),chrome.storage.session.get(['floating','focusTab','eqTab','eqError'])]).then(([prefs,s])=>{
+    Object.assign(settings,prefs);ready=true;focusOn=Number.isInteger(s.focusTab);eqOn=Number.isInteger(s.eqTab);eqError=!!s.eqError;floating=!!s.floating;update(track);
     if(floating&&!track)show(true);
   });
   chrome.storage.onChanged.addListener((changes,area)=>{
-    if(area==='session'&&(changes.eqTab||changes.eqError)){
+    if(area==='session'&&(changes.focusTab||changes.eqTab||changes.eqError)){
+      if(changes.focusTab)focusOn=Number.isInteger(changes.focusTab.newValue);
       if(changes.eqTab)eqOn=Number.isInteger(changes.eqTab.newValue);
       if(changes.eqError)eqError=!!changes.eqError.newValue;
       if(floating)show(true);
@@ -316,6 +319,7 @@ const windowsPlayer=(()=>{
     let dirty=false;
     for(const key of Object.keys(settings))if(changes[key]){settings[key]=changes[key].newValue;dirty=true}
     if(!dirty)return;
+    if(changes.islandBrowser)refreshWindow();
     syncPalette();
     if(floating)show(true);
     if(feedback&&!allowed(feedback.kind)){
@@ -355,6 +359,14 @@ function remoteCommand({command,position,key,bands,active}){
 }
 let checkRevision=0,focusPending=false;
 const audioTabs=['focusTab','eqTab','reactiveTab'];
+// The preference survives browser restarts. A capture belongs to a single VK tab.
+async function resumeBeat(senderTab){
+  const {audioReactive}=await chrome.storage.local.get('audioReactive');
+  if(!audioReactive)return false;
+  const tab=windowsPlayer.target()??senderTab;
+  if(!Number.isInteger(tab))return false;
+  return filterTab(true,tab,'reactiveTab');
+}
 let meters=0;
 chrome.runtime.onConnect?.addListener(port=>{
   if(port.name!=='visual-meter'||port.sender?.url?.split('#')[0]!==chrome.runtime.getURL('ui/popup.html'))return;
@@ -392,10 +404,11 @@ chrome.runtime.onMessage.addListener((m,s)=>{
 });
 
 let focusQueue=Promise.resolve();
-function focusShortcut(tab){
+function focusShortcut(tab,requested){
   focusQueue=focusQueue.then(async()=>{
     const {focusTab}=await chrome.storage.session.get('focusTab');
-    const on=!Number.isInteger(focusTab);
+    const on=typeof requested==="boolean"?requested:!Number.isInteger(focusTab);
+    if(on===Number.isInteger(focusTab))return true;
     let id=focusTab;
     if(on){
       const candidates=await chrome.tabs.query({active:true,url:chrome.runtime.getManifest().content_scripts[0].matches});
@@ -411,8 +424,8 @@ function focusShortcut(tab){
     const title=ok?'Мягкий звук · '+(on?'включён':'выключен'):'Открой вкладку VK с музыкой и повтори сочетание';
     logPulse(title);
     await chrome.action.setTitle({title:'Rifflune · '+title});
-    await chrome.storage.session.set({focusError:ok?'':title});
-  }).catch(()=>logPulse('Мягкий звук · ошибка переключения'));
+    await chrome.storage.session.set({focusError:ok?'':title});return ok;
+  }).catch(()=>{logPulse('Мягкий звук · ошибка переключения');return false});
   return focusQueue;
 }
 // Soft sound and the equalizer share one tab capture and one audio graph.
@@ -435,6 +448,7 @@ async function toggleEQ(active){
 }
 async function setFilter(active,tab,kind){
   const state=await chrome.storage.session.get(audioTabs);
+  if(active&&kind==='reactiveTab'&&!(await chrome.storage.local.get('audioReactive')).audioReactive)return false;
   const current=state.eqTab??state.focusTab??state.reactiveTab;
   if(active&&(!Number.isInteger(tab)||(Number.isInteger(current)&&current!==tab)))return false;
   const offscreen=chrome.runtime.getURL('core/focus.html');
@@ -474,13 +488,17 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
   }
   if(s.url?.split('#')[0]!==chrome.runtime.getURL('ui/popup.html'))return;
   if(m.type==='control'){
+    if(m.command==='focus-toggle'){focusShortcut(s.tab,m.active).then(reply,()=>reply(false));return true}
     if(m.command==='eq-toggle'){toggleEQ(!!m.active).then(reply,()=>reply(false));return true}
     remoteCommand(m);
   }
   if(m.type==='floating')windowsPlayer.toggle(!!m.active);
   if(m.type==='preview-island')windowsPlayer.preview();
   if(m.type==='reactive'){
-    filterTab(!!m.active,windowsPlayer.target()??s.tab?.id,'reactiveTab').then(reply,()=>reply(false));return true;
+    const action=m.restore?resumeBeat(s.tab?.id):
+      chrome.storage.local.set({audioReactive:!!m.active}).then(()=>m.active?
+        resumeBeat(s.tab?.id):filterTab(false,null,'reactiveTab'));
+    action.then(reply,()=>reply(false));return true;
   }
   if(m.type==='focus'){
     filterTab(m.active,windowsPlayer.target()??s.tab?.id).then(ok=>{
