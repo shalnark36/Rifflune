@@ -1,10 +1,10 @@
-![Rifflune — плеер для музыки ВКонтакте](docs/banner.png)
+![Rifflune — плеер для музыки ВКонтакте](../docs/banner.png)
 
 <p align="center">
   <strong><a href="https://github.com/shalnark36/Rifflune/releases/download/v4.7.4/Rifflune-4.7.4-release.zip">Скачать Rifflune 4.7.4 для Chrome</a></strong> ·
   <a href="https://github.com/shalnark36/Rifflune/releases/latest">Последний релиз</a> ·
   <a href="WINDOWS.md">Плеер и капсула Windows</a> ·
-  <a href="discord/Guide.md">Discord и YouTube</a>
+  <a href="Guide.md">Discord и YouTube</a>
 </p>
 
 # Rifflune — расширение для музыки ВКонтакте в Chrome
@@ -32,12 +32,12 @@
 
 | Поток · Плеер | Vinyl · Эквалайзер | Сияние · Оформление |
 | :---: | :---: | :---: |
-| [![Плеер и список горячих клавиш](docs/flow.png)](docs/flow.png) | [![Восемь полос эквалайзера и частота среза](docs/vinyl.png)](docs/vinyl.png) | [![Темы и настройка анимации](docs/aurora.png)](docs/aurora.png) |
+| [![Плеер и список горячих клавиш](../docs/flow.png)](../docs/flow.png) | [![Восемь полос эквалайзера и частота среза](../docs/vinyl.png)](../docs/vinyl.png) | [![Темы и настройка анимации](../docs/aurora.png)](../docs/aurora.png) |
 
 <details>
 <summary><strong>Посмотреть, как открываются громкость и эквалайзер</strong> · GIF, 5 секунд</summary>
 
-<p align="center"><img src="docs/player.gif" width="394" alt="В теме Сияние под плеером открываются регулятор громкости и эквалайзер"></p>
+<p align="center"><img src="../docs/player.gif" width="394" alt="В теме Сияние под плеером открываются регулятор громкости и эквалайзер"></p>
 
 </details>
 
@@ -68,9 +68,9 @@
 
 ## Дополнительные функции Windows
 
-<p align="center"><img src="docs/player.png" width="394" alt="Плавающий плеер поверх окон Windows"></p>
+<p align="center"><img src="../docs/player.png" width="394" alt="Плавающий плеер поверх окон Windows"></p>
 
-Для плавающего плеера, капсулы уведомлений, Discord Rich Presence и связи с другим браузером потребуется [установить локальный модуль](WINDOWS.md). Закройте браузеры, запустите **Rifflune Setup.cmd** из корня распакованной папки и подтвердите ID расширения. PowerShell и права администратора не нужны. [Настройка Discord и YouTube](discord/Guide.md). Нужны Windows x64, .NET Framework 4.x и Microsoft Edge WebView2 Runtime.
+Для плавающего плеера, капсулы уведомлений, Discord Rich Presence и связи с другим браузером потребуется [установить локальный модуль](WINDOWS.md). Закройте браузеры, запустите **Rifflune Setup.cmd** из корня распакованной папки и подтвердите ID расширения. PowerShell и права администратора не нужны. [Настройка Discord и YouTube](Guide.md). Нужны Windows x64, .NET Framework 4.x и Microsoft Edge WebView2 Runtime.
 
 Для активности в Discord создайте собственное приложение Discord. Секрет приложения и токен аккаунта не нужны. Для капсулы и плавающего плеера Discord не требуется.
 
